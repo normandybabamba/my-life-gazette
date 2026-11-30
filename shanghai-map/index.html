@@ -684,7 +684,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sbox input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:13px 0;background:transparent}
 .sbox .clr{width:34px;height:34px;border-radius:50%;color:var(--sub);font-size:18px;display:none}
 .sbox.has .clr{display:block}
-.row{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.rw{position:relative}
+.row{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x;overscroll-behavior-x:contain;scroll-behavior:smooth;cursor:grab}
+.row.drag{cursor:grabbing;scroll-behavior:auto}
+.row.drag .ch{pointer-events:none}
+.arr{position:absolute;top:8px;bottom:4px;width:36px;display:none;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--navy);z-index:2;pointer-events:auto}
+.arr.l{left:-2px;background:linear-gradient(90deg,#fff 55%,rgba(255,255,255,0));border-radius:99px 0 0 99px;justify-content:flex-start;padding-left:8px}
+.arr.r{right:-2px;background:linear-gradient(270deg,#fff 55%,rgba(255,255,255,0));border-radius:0 99px 99px 0;justify-content:flex-end;padding-right:8px}
+.rw.can-l .arr.l,.rw.can-r .arr.r{display:flex}
 .row::-webkit-scrollbar{display:none}
 .ch{flex:none;background:#fff;border-radius:99px;box-shadow:var(--sh);padding:7px 12px;font-size:13.5px;font-weight:800;color:#374151;white-space:nowrap}
 .ch i{font-style:normal;margin-left:3px;color:var(--red)}
@@ -738,8 +745,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mk{display:flex!important;align-items:center;gap:4px;white-space:nowrap;transform:translate(-9px,-9px)}
 .mk-dot{width:18px;height:18px;border-radius:50%;border:3px solid;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:none}
 .mk-br .mk-dot{width:14px;height:14px;border-width:3px;transform:translateX(2px)}
-.mk-lb{font:800 12.5px/1.2 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#16202e;background:rgba(255,255,255,.94);padding:2px 6px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.22);cursor:copy}
-.mk-br .mk-lb{font-weight:700;color:#4b5563;font-size:11.5px}
+.mk-lb{font:800 12.5px/1.25 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff;padding:3px 8px;border-radius:7px;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:copy;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.mk-br .mk-lb{font-weight:700;font-size:11.5px;padding:2px 7px}
 .mk.hl .mk-dot{box-shadow:0 0 0 5px rgba(200,55,45,.35),0 1px 4px rgba(0,0,0,.35)}
 #map.z-lo:not(.few) .mk-lb{display:none}
 #map.z-mid:not(.few) .mk-br .mk-lb{display:none}
@@ -803,8 +810,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 <div class="top">
   <div class="sbox" id="sbox"><b>상하이</b><input id="q" type="search" placeholder="장소·지점 검색 (한글·중국어)" autocomplete="off"><button class="clr" id="clr" aria-label="지우기">✕</button></div>
-  <div class="row" id="days"></div>
-  <div class="row" id="brands"></div>
+  <div class="rw"><button class="arr l" aria-label="왼쪽">‹</button><div class="row" id="days"></div><button class="arr r" aria-label="오른쪽">›</button></div>
+  <div class="rw"><button class="arr l" aria-label="왼쪽">‹</button><div class="row" id="brands"></div><button class="arr r" aria-label="오른쪽">›</button></div>
 </div>
 
 <button class="fab" id="memoBtn" title="메모">📝<span id="memoCnt"></span></button>
@@ -940,6 +947,26 @@ function renderChips(){
   $("#brands").innerHTML=Object.entries(BR).map(([k,b])=>`<button class="ch" data-br="${k}" aria-pressed="${fBr===k}">${esc(b.ko)}<i>${PTS.filter(p=>p.b===k).length}</i></button>`).join("");
 }
 
+/* ========== 가로 스크롤 줄 ========== */
+function setupRows(){
+  document.querySelectorAll(".rw").forEach(w=>{
+    const r=w.querySelector(".row");
+    const upd=()=>{w.classList.toggle("can-l",r.scrollLeft>4);w.classList.toggle("can-r",r.scrollLeft+r.clientWidth<r.scrollWidth-4)};
+    r.addEventListener("scroll",upd,{passive:true});new ResizeObserver(upd).observe(r);upd();w._upd=upd;
+    w.querySelector(".arr.l").onclick=()=>r.scrollBy({left:-Math.max(160,r.clientWidth*.7)});
+    w.querySelector(".arr.r").onclick=()=>r.scrollBy({left:Math.max(160,r.clientWidth*.7)});
+    // 마우스 휠(세로) → 가로 이동
+    r.addEventListener("wheel",e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+    // 마우스로 끌어서 이동 (PC)
+    let x0=null,s0=0,moved=false;
+    r.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;x0=e.clientX;s0=r.scrollLeft;moved=false});
+    window.addEventListener("pointermove",e=>{if(x0==null)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){moved=true;r.classList.add("drag")}if(moved)r.scrollLeft=s0-dx});
+    window.addEventListener("pointerup",()=>{if(x0==null)return;x0=null;setTimeout(()=>r.classList.remove("drag"),0)});
+    r.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  });
+}
+function updRows(){document.querySelectorAll(".rw").forEach(w=>w._upd&&w._upd())}
+
 /* ========== 목록 ========== */
 function renderList(){
   const v=visible();
@@ -983,7 +1010,7 @@ function popup(p){
 }
 function marker(p){
   const icon=L.divIcon({className:"mk"+(p.branch?" mk-br":""),iconSize:null,
-    html:`<span class="mk-dot" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span><span class="mk-lb" data-copy="${esc(p.cn)}">${esc(p.ko)}</span>`});
+    html:`<span class="mk-dot" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span><span class="mk-lb" style="background:${p.branch?"#4b5563":p.col}" data-copy="${esc(p.cn)}">${esc(p.ko)}</span>`});
   const m=L.marker(ll(p),{icon,riseOnHover:true,zIndexOffset:p.branch?0:600});
   m.bindPopup(()=>popup(p),{maxWidth:290,autoPanPaddingTopLeft:[10,150],autoPanPaddingBottomRight:[60,120]});
   return m;
@@ -1032,7 +1059,7 @@ function renderMemo(){
   PTS.forEach(p=>MK[p.id]=marker(p));
   const zc=()=>{const z=MAP.getZoom();$("#map").classList.toggle("z-lo",z<11.5);$("#map").classList.toggle("z-mid",z>=11.5&&z<14)};
   MAP.on("zoomend",zc);
-  renderChips();renderList();zc();renderMemo();
+  renderChips();setupRows();renderList();zc();renderMemo();
   $("#memoForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#memoIn").value.trim();if(!v)return;MEMO.mine.push({id:"u"+Date.now(),t:v});$("#memoIn").value="";saveMemo();renderMemo()});
   setTimeout(()=>{MAP.invalidateSize();fit(true)},50);
 
@@ -1045,8 +1072,8 @@ function renderMemo(){
   // 클릭 위임
   document.addEventListener("click",e=>{
     const t=e.target;
-    const d=t.closest("[data-day]");if(d){fDay=d.dataset.day;renderChips();renderList();fit();return}
-    const b=t.closest("[data-br]");if(b){fBr=fBr===b.dataset.br?null:b.dataset.br;renderChips();renderList();fit();return}
+    const d=t.closest("[data-day]");if(d){fDay=d.dataset.day;renderChips();updRows();renderList();fit();return}
+    const b=t.closest("[data-br]");if(b){fBr=fBr===b.dataset.br?null:b.dataset.br;renderChips();updRows();renderList();fit();return}
     const c=t.closest("[data-copy]");if(c){e.preventDefault();e.stopPropagation();copy(c.dataset.copy);return}
     const f=t.closest("[data-fly]");if(f){fly(f.dataset.fly);return}
     const ab=t.closest("[data-amapbr]");if(ab){const c0=MAP.getCenter();window.open(amapSearch(BR[ab.dataset.amapbr].cn,BASE==="amap"?null:{lat:c0.lat,lng:c0.lng}),"_blank");return}
