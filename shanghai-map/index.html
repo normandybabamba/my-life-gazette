@@ -723,7 +723,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .list{list-style:none;margin:0;padding:0 0 calc(16px + var(--safe-b));overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
 .grp{position:sticky;top:0;background:#f7f4ee;font-size:12.5px;font-weight:800;color:var(--sub);padding:6px 16px;z-index:1;display:flex;justify-content:space-between;align-items:center}
 .grp button{font-size:12px;font-weight:800;color:var(--blue)}
-.it{display:grid;grid-template-columns:14px 1fr auto 42px;gap:10px;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid #efebe3}
+.it{display:grid;grid-template-columns:14px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px 10px 16px;border-bottom:1px solid #efebe3}
 .md{width:13px;height:13px;border-radius:50%;border:3px solid}
 .nm{text-align:left;min-width:0;display:flex;flex-direction:column}
 .nm b{font-size:15.5px;line-height:1.3}
@@ -735,6 +735,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tg{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:96px}
 .tg em,.pt em{font-style:normal;font-size:11px;font-weight:800;background:#f4f1ea;padding:1px 6px;border-radius:6px;white-space:nowrap}
 .tg em.ap,.pt em.ap{color:#8a6d3b;background:#f3ecdc}
+.gos{display:flex;gap:6px}
+.pho{width:38px;height:38px;border-radius:11px;background:#e7f8ec;display:grid;place-items:center;text-decoration:none;font-size:17px}
 .go{width:38px;height:38px;border-radius:11px;background:var(--blue-soft);color:var(--blue);font-size:19px;font-weight:800}
 .empty{padding:28px;text-align:center;color:var(--sub)}
 .legend{padding:12px 16px 4px;font-size:12.5px;color:var(--sub);line-height:1.7}
@@ -768,6 +770,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 10px;border-radius:10px;font-weight:800;font-size:13px;text-decoration:none;background:#efeae0;color:var(--ink)!important}
 .btn.pri{background:var(--navy);color:#fff!important}
 .btn.red{background:var(--red);color:#fff!important}
+.btn.nv{background:#e7f8ec;color:#03a94d!important}
 .btn.wide{grid-column:1/-1;background:var(--gold-soft);color:#7c5a12!important}
 
 /* memo */
@@ -852,7 +855,7 @@ const BR={
   ddd:{ko:"점도덕",cn:"点都德"},jbcw:{ko:"강변성외",cn:"江边城外"},hjyq:{ko:"헌지우이치엔 양꼬치",cn:"很久以前羊肉串"},
   holi:{ko:"홀리랜드 (수건케이크)",cn:"好利来"}
 };
-const DAYC={a:["도착","#6b7280"],25:["25일","#c8372d"],26:["26일","#2457c5"],27:["27일","#1f7a5a"],todo:["가볼 곳","#b7791f"]};
+const DAYC={a:["도착","#6b7280"],25:["25일","#c8372d"],26:["26일","#2457c5"],27:["27일","#1f7a5a"],todo:["가볼 곳","#b7791f"],lm:["랜드마크","#7c3aed"]};
 
 // [id, 한글, 중국어, 주소, lat, lng, 일정일[], 브랜드, 근사]
 const RAW=[
@@ -885,6 +888,12 @@ const RAW=[
  ["harmay","하메이 话梅 (창고형 화장품)","HARMAY话梅(武康路旗舰店)","上海市徐汇区武康路55号(安福路路口)",31.21530,121.43525,["todo"],null,1],
  ["holi1","홀리랜드 수건케이크 (티엔즈팡 옆)","好利来(打浦桥日月光店)","上海市黄浦区徐家汇路618号日月光中心1楼",31.20860,121.46445,["todo"],"holi"],
  ["holi2","홀리랜드 수건케이크 (정대광장·루자쭈이)","好利来(正大广场店)","上海市浦东新区陆家嘴西路168号正大广场",31.23925,121.49570,["todo"],"holi"],
+ ["pearl","동방명주","东方明珠广播电视塔","上海市浦东新区世纪大道1号",31.24195,121.49526,["lm"]],
+ ["shtower","상하이 타워","上海中心大厦","上海市浦东新区银城中路501号",31.23565,121.50125,["lm"]],
+ ["jinmao","진마오 타워","金茂大厦","上海市浦东新区世纪大道88号",31.23725,121.50142,["lm"]],
+ ["swfc","상하이 세계금융센터 (병따개 빌딩)","上海环球金融中心","上海市浦东新区世纪大道100号",31.23658,121.50304,["lm"]],
+ ["garden","와이바이두교 (가든 브리지)","外白渡桥","上海市黄浦区 外白渡桥",31.24531,121.48574,["lm"]],
+ ["njroad","난징동루 보행가","南京路步行街","上海市黄浦区南京东路步行街",31.23768,121.47592,["lm"]],
  // ---- 같은 브랜드 다른 지점 ----
  ["dhc2","대호춘 (윈난난루)","大壶春(云南南路)","上海市黄浦区云南南路71号",31.22939,121.47649,[],"dahuchun"],
  ["dhc3","대호춘 (쭌이루)","大壶春(遵义路)","上海市长宁区遵义路",31.20898,121.40293,[],"dahuchun"],
@@ -915,15 +924,15 @@ const RAW=[
  ["rt8","따룬파 춘선점","大润发(春申店)","上海市闵行区春申路",31.10982,121.40369,[],"rt"],
  ["rt9","따룬파 쑹장점","大润发(松江店)","上海市松江区茸梅路600号",31.03996,121.24233,[],"rt"],
 ];
-const PTS=RAW.map(r=>({id:r[0],ko:r[1],cn:r[2],addr:r[3],lat:r[4],lng:r[5],days:r[6],b:r[7],ap:!!r[8],branch:!r[6].length}));
+const PTS=RAW.map(r=>({id:r[0],ko:r[1],cn:r[2],addr:r[3],lat:r[4],lng:r[5],days:r[6],b:r[7],ap:!!r[8],branch:!r[6].length&&!!r[7]}));
 const CAT_NM={all:"전체",shop:"🛍 쇼핑",food:"🍜 먹거리",sight:"📍 관광지",stay:"🏨 숙소·호텔"};
 const BR_CAT={dahuchun:"food",lilian:"food",miniso:"shop",wpj:"food",hdl:"food",salomon:"shop",nanxiang:"food",rt:"shop",hema:"shop",ddd:"food",jbcw:"food",hjyq:"food",holi:"food"};
 const BR_NOTE={dahuchun:"생전(바닥 바삭한 군만두형 소룡포) 맛집",lilian:"에그타르트 전문점",miniso:"생활잡화·캐릭터 굿즈 매장",wpj:"항저우식 가정요리 체인 · 가성비",hdl:"훠궈(중국식 샤브샤브) 체인",salomon:"아웃도어 신발·가방 매장",nanxiang:"소룡포·게살 빨대만두",rt:"대형마트 · 과자·차·견과 대량 구매",hema:"알리바바 신선식품 마트 · 간식·차",ddd:"광둥식 딤섬 체인",jbcw:"생선 통구이(오위) 체인",hjyq:"신장식 양꼬치 체인",holi:"수건케이크·베이커리 체인"};
-const PCAT={hotel:"stay",air:"stay",egg:"food",market:"food",water:"sight",bund:"sight",cruise:"sight",tian:"sight",korea:"sight",xin:"sight",yu:"sight",wu:"sight",dept:"shop",out:"shop",harmay:"shop",marzo:"food"};
-const PNOTE={hotel:"숙소 3박 · 인민광장역 도보 6분",air:"귀국 공항 · 제주항공 국제선 T2",egg:"아침 노점 · 지단빙(계란전병)·젠빙",market:"현지 재래시장 · 아침 노점·라오창빙",water:"물의 마을 · 수로·돌다리·나룻배",bund:"강변 야경 산책로 · 무료",cruise:"황푸강 야간 유람선 타는 곳",tian:"좁은 골목 상점가 · 기념품·공예품",korea:"대한민국 임시정부 청사 · 입장 ¥20",xin:"석고문 골목 쇼핑·카페 거리",yu:"전통 정원·상가 · 야경 명소",wu:"사진 명소 건물 · 우캉루 산책",dept:"백화점 · 하이디라오·양꼬치 입점",out:"명품·스포츠 아울렛 · 살로몬 입점",harmay:"창고형 화장품 편집숍 · 수입 화장품·향수",marzo:"곰인형 같이 주는 음료 카페",mini:"미니소 플래그십 · 캐릭터 굿즈 대형 매장",sal3:"살로몬 아울렛 매장 · 할인가",rt2:"대형마트 · 한국인 많이 가는 곳·택스리펀 가능",rt3:"대형마트 · 지하 1층 · 금과루역 2번 출구 300m",lamb:"신장식 양꼬치 · 제일백화점 B관 6층",hdl2:"훠궈 · 제일백화점 B관 5층 · 새벽까지 영업"};
-const SUB_NM={shop:{all:"쇼핑 전체",mart:"대형마트",beauty:"화장품",goods:"잡화·굿즈",outlet:"신발·아울렛",dept:"백화점"},food:{all:"먹거리 전체",meal:"식당",dumpling:"만두·생전",dessert:"디저트·카페",morning:"아침·시장"},sight:{all:"관광지 전체",night:"야경",street:"거리·골목",history:"역사·근교"}};
+const PCAT={pearl:"sight",shtower:"sight",jinmao:"sight",swfc:"sight",garden:"sight",njroad:"sight",hotel:"stay",air:"stay",egg:"food",market:"food",water:"sight",bund:"sight",cruise:"sight",tian:"sight",korea:"sight",xin:"sight",yu:"sight",wu:"sight",dept:"shop",out:"shop",harmay:"shop",marzo:"food"};
+const PNOTE={pearl:"푸둥 대표 방송탑 · 전망대 · 와이탄 건너편 야경 주인공",shtower:"중국 최고층 632m · 118층 전망대",jinmao:"탑 모양 초고층 빌딩 · 88층 전망대",swfc:"병따개 모양 빌딩 · 고층 전망대",garden:"1907년 철교 · 와이탄 북쪽 끝 사진 명소",njroad:"상하이 대표 쇼핑 보행거리 · 호텔에서 바로",hotel:"숙소 3박 · 인민광장역 도보 6분",air:"귀국 공항 · 제주항공 국제선 T2",egg:"아침 노점 · 지단빙(계란전병)·젠빙",market:"현지 재래시장 · 아침 노점·라오창빙",water:"물의 마을 · 수로·돌다리·나룻배",bund:"강변 야경 산책로 · 무료",cruise:"황푸강 야간 유람선 타는 곳",tian:"좁은 골목 상점가 · 기념품·공예품",korea:"대한민국 임시정부 청사 · 입장 ¥20",xin:"석고문 골목 쇼핑·카페 거리",yu:"전통 정원·상가 · 야경 명소",wu:"사진 명소 건물 · 우캉루 산책",dept:"백화점 · 하이디라오·양꼬치 입점",out:"명품·스포츠 아울렛 · 살로몬 입점",harmay:"창고형 화장품 편집숍 · 수입 화장품·향수",marzo:"곰인형 같이 주는 음료 카페",mini:"미니소 플래그십 · 캐릭터 굿즈 대형 매장",sal3:"살로몬 아울렛 매장 · 할인가",rt2:"대형마트 · 한국인 많이 가는 곳·택스리펀 가능",rt3:"대형마트 · 지하 1층 · 금과루역 2번 출구 300m",lamb:"신장식 양꼬치 · 제일백화점 B관 6층",hdl2:"훠궈 · 제일백화점 B관 5층 · 새벽까지 영업"};
+const SUB_NM={shop:{all:"쇼핑 전체",mart:"대형마트",beauty:"화장품",goods:"잡화·굿즈",outlet:"신발·아울렛",dept:"백화점"},food:{all:"먹거리 전체",meal:"식당",dumpling:"만두·생전",dessert:"디저트·카페",morning:"아침·시장"},sight:{all:"관광지 전체",landmark:"랜드마크",night:"야경",street:"거리·골목",history:"역사·근교"}};
 const BR_SUB={rt:"mart",hema:"mart",miniso:"goods",salomon:"outlet",wpj:"meal",hdl:"meal",jbcw:"meal",ddd:"meal",hjyq:"meal",dahuchun:"dumpling",nanxiang:"dumpling",lilian:"dessert",holi:"dessert"};
-const PSUB={harmay:"beauty",out:"outlet",dept:"dept",marzo:"dessert",egg:"morning",market:"morning",bund:"night",cruise:"night",yu:"night",xin:"street",tian:"street",wu:"street",korea:"history",water:"history"};
+const PSUB={pearl:"landmark",shtower:"landmark",jinmao:"landmark",swfc:"landmark",garden:"landmark",njroad:"street",harmay:"beauty",out:"outlet",dept:"dept",marzo:"dessert",egg:"morning",market:"morning",bund:"night",cruise:"night",yu:"night",xin:"street",tian:"street",wu:"street",korea:"history",water:"history"};
 PTS.forEach(p=>{p.sub=PSUB[p.id]||(p.b&&BR_SUB[p.b])||""});
 PTS.forEach(p=>{p.cat=PCAT[p.id]||(p.b&&BR_CAT[p.b])||"sight";p.note=PNOTE[p.id]||(p.b&&BR_NOTE[p.b])||""});
 PTS.forEach(p=>p.col=p.days.length?DAYC[p.days.find(d=>d!=="a")||"a"][1]:"#9ca3af");
@@ -996,7 +1005,7 @@ function renderList(){
   $("#cnt").textContent=`장소 ${v.length}곳`+(fDay!=="all"?` · ${$(`[data-day="${fDay}"]`)?.textContent||""}`:"")+(fCat!=="all"?` · ${CAT_NM[fCat].replace(/^\S+ /,"")}`:"")+(fSub!=="all"&&SUB_NM[fCat]?` · ${SUB_NM[fCat][fSub]}`:"");
   const groups=[];
   const plan=v.filter(p=>!p.branch),br=v.filter(p=>p.branch);
-  if(plan.length)groups.push(["일정 · 가볼 곳",plan]);
+  if(plan.length)groups.push(["주요 장소",plan]);
   if(br.length)groups.push(["같은 브랜드 다른 지점",br]);
   let h="";
   if(qb)h+=`<li class="grp">${esc(BR[qb].ko)} · ${esc(BR[qb].cn)}<button data-amapbr="${qb}">고덕에서 전체 지점 ↗</button></li>`;
@@ -1006,7 +1015,7 @@ function renderList(){
       <span class="md" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span>
       <button class="nm" data-copy="${esc(p.cn)}"><b>${esc(p.ko)}</b>${p.note?`<span class="nt">${esc(p.note)}</span>`:""}<span class="cn">${esc(p.cn)}</span></button>
       <span class="tg">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}</em>`).join("")}<em class="ct">${CAT_NM[p.cat].split(" ")[0]}</em>${p.ap?`<em class="ap">근사</em>`:""}</span>
-      <button class="go" data-fly="${p.id}" aria-label="지도에서 보기">⌖</button></li>`).join("");
+      <span class="gos"><a class="pho" href="${naverBlog(p)}" target="_blank" rel="noopener" aria-label="네이버 후기 사진">📷</a><button class="go" data-fly="${p.id}" aria-label="지도에서 보기">⌖</button></span></li>`).join("");
   });
   if(!v.length)h=`<li class="empty">검색 결과 없음<br><br>${$("#q").value.trim()?`<a class="btn pri" href="${amapSearch($("#q").value.trim())}" target="_blank" rel="noopener">고덕지도에서 '${esc($("#q").value.trim())}' 검색</a>`:""}</li>`;
   h+=`<li class="legend">● 색 = 일정 날짜 · ○ = 일정 밖 같은 브랜드 지점<br><b>근사</b> = OpenStreetMap에 없어 도로 기준 대략 위치<br>지점은 OpenStreetMap 등록분만 표시 → 브랜드 이름(예: 따룬파)으로 검색하면 '고덕에서 전체 지점' 버튼이 나옴</li>`;
@@ -1018,17 +1027,22 @@ function renderList(){
 }
 
 /* ========== 마커/팝업 ========== */
+const nq=p=>"상하이 "+p.ko.replace(/[()·]/g," ").replace(/\s+/g," ").trim();
+const naverBlog=p=>"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_opt&nso=so%3Add%2Cp%3Aall&query="+encodeURIComponent(nq(p));
+const naverImg=p=>"https://search.naver.com/search.naver?where=image&query="+encodeURIComponent(nq(p));
 function popup(p){
   return `<b class="pk">${esc(p.ko)}</b>
   <button class="pcn cn" data-copy="${esc(p.cn)}">${esc(p.cn)}<small>복사</small></button>
   ${p.note?`<div class="pnt">${CAT_NM[p.cat]} · ${esc(p.note)}</div>`:""}
   <div class="pad cn">${esc(p.addr)}</div>
-  <div class="pt">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]} 일정</em>`).join("")}${p.b?`<em style="color:#7c5a12;background:#fbf1df">${esc(BR[p.b].ko)} 지점</em>`:""}${p.ap?`<em class="ap">근사 위치</em>`:""}</div>
+  <div class="pt">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}${d==="lm"||d==="todo"?"":" 일정"}</em>`).join("")}${p.b?`<em style="color:#7c5a12;background:#fbf1df">${esc(BR[p.b].ko)} 지점</em>`:""}${p.ap?`<em class="ap">근사 위치</em>`:""}</div>
   <div class="pb">
     <a class="btn pri" href="${amapSearch(p.cn+" "+p.addr,p)}" target="_blank" rel="noopener">고덕지도</a>
     <button class="btn red" data-drv="${p.id}">기사에게 보여주기</button>
     <button class="btn" data-copy="${esc(p.cn+" "+p.addr)}">주소 복사</button>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.cn+" 上海")}" target="_blank" rel="noopener">구글맵</a>
+    <a class="btn nv" href="${naverBlog(p)}" target="_blank" rel="noopener">📷 블로그 후기 (최신순)</a>
+    <a class="btn nv" href="${naverImg(p)}" target="_blank" rel="noopener">🖼 사진 보기</a>
     ${p.b?`<a class="btn wide" href="${amapSearch(BR[p.b].cn,p)}" target="_blank" rel="noopener">근처 다른 ${esc(BR[p.b].ko)} 찾기 (고덕) ↗</a>`:""}
   </div>`;
 }
@@ -1036,7 +1050,7 @@ function marker(p){
   const icon=L.divIcon({className:"mk"+(p.branch?" mk-br":""),iconSize:null,
     html:`<span class="mk-dot" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span><span class="mk-lb" style="background:${p.branch?"#4b5563":p.col}" data-copy="${esc(p.cn)}">${esc(p.ko)}</span>`});
   const m=L.marker(ll(p),{icon,riseOnHover:true,zIndexOffset:p.branch?0:600});
-  m.bindPopup(()=>popup(p),{maxWidth:290,autoPanPaddingTopLeft:[10,150],autoPanPaddingBottomRight:[60,120]});
+  m.bindPopup(()=>popup(p),{maxWidth:290,autoPanPaddingTopLeft:[10,215],autoPanPaddingBottomRight:[60,120]});
   return m;
 }
 function fit(first){
