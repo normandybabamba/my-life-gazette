@@ -753,7 +753,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .mk{display:flex!important;align-items:center;gap:4px;white-space:nowrap;transform:translate(-9px,-9px)}
 .mk-dot{width:18px;height:18px;border-radius:50%;border:3px solid;box-shadow:0 1px 4px rgba(0,0,0,.35);flex:none}
 .mk-br .mk-dot{width:14px;height:14px;border-width:3px;transform:translateX(2px)}
-.mk-lb{font:800 12.5px/1.25 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff;padding:3px 8px;border-radius:7px;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:copy;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.mk-lb{cursor:pointer;font:800 12.5px/1.25 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#fff;padding:3px 8px;border-radius:7px;border:1.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .mk-br .mk-lb{font-weight:700;font-size:11.5px;padding:2px 7px}
 .mk.hl .mk-dot{box-shadow:0 0 0 5px rgba(200,55,45,.35),0 1px 4px rgba(0,0,0,.35)}
 #map.z-lo:not(.few) .mk-lb{display:none}
@@ -771,6 +771,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn.pri{background:var(--navy);color:#fff!important}
 .btn.red{background:var(--red);color:#fff!important}
 .btn.nv{background:#e7f8ec;color:#03a94d!important}
+.btn.wide2{grid-column:1/-1;background:none;color:#03a94d!important;font-size:12px;padding:4px}
 .btn.wide{grid-column:1/-1;background:var(--gold-soft);color:#7c5a12!important}
 
 /* memo */
@@ -832,7 +833,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <section class="panel" id="panel">
   <div class="ph" id="ph"><div class="grab"></div>
     <div class="ph-row"><b id="cnt">장소</b><small id="tog">목록 ▲</small></div>
-    <div class="ph-hint">이름 누르면 중국어 이름 복사 · ⌖ 지도 이동</div>
+    <div class="ph-hint">이름 누르면 지도에서 창이 열림 · 복사는 창에서</div>
   </div>
   <ul class="list" id="list"></ul>
 </section>
@@ -855,7 +856,7 @@ const BR={
   ddd:{ko:"점도덕",cn:"点都德"},jbcw:{ko:"강변성외",cn:"江边城外"},hjyq:{ko:"헌지우이치엔 양꼬치",cn:"很久以前羊肉串"},
   holi:{ko:"홀리랜드 (수건케이크)",cn:"好利来"}
 };
-const DAYC={a:["도착","#6b7280"],25:["25일","#c8372d"],26:["26일","#2457c5"],27:["27일","#1f7a5a"],todo:["가볼 곳","#b7791f"],lm:["랜드마크","#7c3aed"]};
+const DAYC={a:["도착","#6b7280"],25:["25일","#c8372d"],26:["26일","#2457c5"],27:["27일","#1f7a5a"],todo:["가볼 곳","#b7791f"],lm:["랜드마크","#7c3aed"],hs:["역사","#92400e"]};
 
 // [id, 한글, 중국어, 주소, lat, lng, 일정일[], 브랜드, 근사]
 const RAW=[
@@ -894,6 +895,12 @@ const RAW=[
  ["swfc","상하이 세계금융센터 (병따개 빌딩)","上海环球金融中心","上海市浦东新区世纪大道100号",31.23658,121.50304,["lm"]],
  ["garden","와이바이두교 (가든 브리지)","外白渡桥","上海市黄浦区 外白渡桥",31.24531,121.48574,["lm"]],
  ["njroad","난징동루 보행가","南京路步行街","上海市黄浦区南京东路步行街",31.23768,121.47592,["lm"]],
+ ["signal","와이탄 신호대 역사진열관","外滩信号台(外滩历史陈列馆)","上海市黄浦区中山东二路1号甲",31.23516,121.48778,["hs"]],
+ ["peace","평화반점 박물관","和平饭店(和平博物馆)","上海市黄浦区南京东路20号",31.24108,121.48508,["hs"]],
+ ["histm","상하이시 역사박물관","上海市历史博物馆","上海市黄浦区南京西路325号",31.23262,121.46662,["hs"]],
+ ["postm","상하이 우정박물관","上海邮政博物馆","上海市虹口区北苏州路250号",31.24641,121.48075,["hs"]],
+ ["hsbc","푸파은행 (옛 HSBC 빌딩)","浦发银行(外滩12号)","上海市黄浦区中山东一路12号",31.2378,121.4895,["hs"],null,1],
+ ["pearlm","상하이 도시역사발전진열관 (동방명주 B1)","上海城市历史发展陈列馆","上海市浦东新区世纪大道1号东方明珠B1",31.24170,121.49490,["hs"]],
  // ---- 같은 브랜드 다른 지점 ----
  ["dhc2","대호춘 (윈난난루)","大壶春(云南南路)","上海市黄浦区云南南路71号",31.22939,121.47649,[],"dahuchun"],
  ["dhc3","대호춘 (쭌이루)","大壶春(遵义路)","上海市长宁区遵义路",31.20898,121.40293,[],"dahuchun"],
@@ -928,11 +935,11 @@ const PTS=RAW.map(r=>({id:r[0],ko:r[1],cn:r[2],addr:r[3],lat:r[4],lng:r[5],days:
 const CAT_NM={all:"전체",shop:"🛍 쇼핑",food:"🍜 먹거리",sight:"📍 관광지",stay:"🏨 숙소·호텔"};
 const BR_CAT={dahuchun:"food",lilian:"food",miniso:"shop",wpj:"food",hdl:"food",salomon:"shop",nanxiang:"food",rt:"shop",hema:"shop",ddd:"food",jbcw:"food",hjyq:"food",holi:"food"};
 const BR_NOTE={dahuchun:"생전(바닥 바삭한 군만두형 소룡포) 맛집",lilian:"에그타르트 전문점",miniso:"생활잡화·캐릭터 굿즈 매장",wpj:"항저우식 가정요리 체인 · 가성비",hdl:"훠궈(중국식 샤브샤브) 체인",salomon:"아웃도어 신발·가방 매장",nanxiang:"소룡포·게살 빨대만두",rt:"대형마트 · 과자·차·견과 대량 구매",hema:"알리바바 신선식품 마트 · 간식·차",ddd:"광둥식 딤섬 체인",jbcw:"생선 통구이(오위) 체인",hjyq:"신장식 양꼬치 체인",holi:"수건케이크·베이커리 체인"};
-const PCAT={pearl:"sight",shtower:"sight",jinmao:"sight",swfc:"sight",garden:"sight",njroad:"sight",hotel:"stay",air:"stay",egg:"food",market:"food",water:"sight",bund:"sight",cruise:"sight",tian:"sight",korea:"sight",xin:"sight",yu:"sight",wu:"sight",dept:"shop",out:"shop",harmay:"shop",marzo:"food"};
-const PNOTE={pearl:"푸둥 대표 방송탑 · 전망대 · 와이탄 건너편 야경 주인공",shtower:"중국 최고층 632m · 118층 전망대",jinmao:"탑 모양 초고층 빌딩 · 88층 전망대",swfc:"병따개 모양 빌딩 · 고층 전망대",garden:"1907년 철교 · 와이탄 북쪽 끝 사진 명소",njroad:"상하이 대표 쇼핑 보행거리 · 호텔에서 바로",hotel:"숙소 3박 · 인민광장역 도보 6분",air:"귀국 공항 · 제주항공 국제선 T2",egg:"아침 노점 · 지단빙(계란전병)·젠빙",market:"현지 재래시장 · 아침 노점·라오창빙",water:"물의 마을 · 수로·돌다리·나룻배",bund:"강변 야경 산책로 · 무료",cruise:"황푸강 야간 유람선 타는 곳",tian:"좁은 골목 상점가 · 기념품·공예품",korea:"대한민국 임시정부 청사 · 입장 ¥20",xin:"석고문 골목 쇼핑·카페 거리",yu:"전통 정원·상가 · 야경 명소",wu:"사진 명소 건물 · 우캉루 산책",dept:"백화점 · 하이디라오·양꼬치 입점",out:"명품·스포츠 아울렛 · 살로몬 입점",harmay:"창고형 화장품 편집숍 · 수입 화장품·향수",marzo:"곰인형 같이 주는 음료 카페",mini:"미니소 플래그십 · 캐릭터 굿즈 대형 매장",sal3:"살로몬 아울렛 매장 · 할인가",rt2:"대형마트 · 한국인 많이 가는 곳·택스리펀 가능",rt3:"대형마트 · 지하 1층 · 금과루역 2번 출구 300m",lamb:"신장식 양꼬치 · 제일백화점 B관 6층",hdl2:"훠궈 · 제일백화점 B관 5층 · 새벽까지 영업"};
-const SUB_NM={shop:{all:"쇼핑 전체",mart:"대형마트",beauty:"화장품",goods:"잡화·굿즈",outlet:"신발·아울렛",dept:"백화점"},food:{all:"먹거리 전체",meal:"식당",dumpling:"만두·생전",dessert:"디저트·카페",morning:"아침·시장"},sight:{all:"관광지 전체",landmark:"랜드마크",night:"야경",street:"거리·골목",history:"역사·근교"}};
+const PCAT={signal:"sight",peace:"sight",histm:"sight",postm:"sight",hsbc:"sight",pearlm:"sight",pearl:"sight",shtower:"sight",jinmao:"sight",swfc:"sight",garden:"sight",njroad:"sight",hotel:"stay",air:"stay",egg:"food",market:"food",water:"sight",bund:"sight",cruise:"sight",tian:"sight",korea:"sight",xin:"sight",yu:"sight",wu:"sight",dept:"shop",out:"shop",harmay:"shop",marzo:"food"};
+const PNOTE={signal:"와이탄 역사 전시 · 1884년 신호탑 · 10:00–22:00 · 2층 카페",peace:"1929년 화무반점 역사 박물관 · 9:00–19:00 (비투숙객 입장 확인)",histm:"근대 상하이·조계 역사 · 무료 · 9:00–17:00 · 월 휴관",postm:"1924년 건물 · 옥상정원 와이탄 뷰 · 무료 · 수목토일",hsbc:"와이탄 12호 · 돔 천장 모자이크 · 내부는 지정 개방일만",pearlm:"근대 상하이 변천사 박물관 · 동방명주 1층",pearl:"푸둥 대표 방송탑 · 전망대 · 와이탄 건너편 야경 주인공",shtower:"중국 최고층 632m · 118층 전망대",jinmao:"탑 모양 초고층 빌딩 · 88층 전망대",swfc:"병따개 모양 빌딩 · 고층 전망대",garden:"1907년 철교 · 와이탄 북쪽 끝 사진 명소",njroad:"상하이 대표 쇼핑 보행거리 · 호텔에서 바로",hotel:"숙소 3박 · 인민광장역 도보 6분",air:"귀국 공항 · 제주항공 국제선 T2",egg:"아침 노점 · 지단빙(계란전병)·젠빙",market:"현지 재래시장 · 아침 노점·라오창빙",water:"물의 마을 · 수로·돌다리·나룻배",bund:"강변 야경 산책로 · 무료",cruise:"황푸강 야간 유람선 타는 곳",tian:"좁은 골목 상점가 · 기념품·공예품",korea:"대한민국 임시정부 청사 · 입장 ¥20",xin:"석고문 골목 쇼핑·카페 거리",yu:"전통 정원·상가 · 야경 명소",wu:"사진 명소 건물 · 우캉루 산책",dept:"백화점 · 하이디라오·양꼬치 입점",out:"명품·스포츠 아울렛 · 살로몬 입점",harmay:"창고형 화장품 편집숍 · 수입 화장품·향수",marzo:"곰인형 같이 주는 음료 카페",mini:"미니소 플래그십 · 캐릭터 굿즈 대형 매장",sal3:"살로몬 아울렛 매장 · 할인가",rt2:"대형마트 · 한국인 많이 가는 곳·택스리펀 가능",rt3:"대형마트 · 지하 1층 · 금과루역 2번 출구 300m",lamb:"신장식 양꼬치 · 제일백화점 B관 6층",hdl2:"훠궈 · 제일백화점 B관 5층 · 새벽까지 영업"};
+const SUB_NM={shop:{all:"쇼핑 전체",mart:"대형마트",beauty:"화장품",goods:"잡화·굿즈",outlet:"신발·아울렛",dept:"백화점"},food:{all:"먹거리 전체",meal:"식당",dumpling:"만두·생전",dessert:"디저트·카페",morning:"아침·시장"},sight:{all:"관광지 전체",landmark:"랜드마크",history:"역사·박물관",night:"야경",street:"거리·골목",trip:"근교"}};
 const BR_SUB={rt:"mart",hema:"mart",miniso:"goods",salomon:"outlet",wpj:"meal",hdl:"meal",jbcw:"meal",ddd:"meal",hjyq:"meal",dahuchun:"dumpling",nanxiang:"dumpling",lilian:"dessert",holi:"dessert"};
-const PSUB={pearl:"landmark",shtower:"landmark",jinmao:"landmark",swfc:"landmark",garden:"landmark",njroad:"street",harmay:"beauty",out:"outlet",dept:"dept",marzo:"dessert",egg:"morning",market:"morning",bund:"night",cruise:"night",yu:"night",xin:"street",tian:"street",wu:"street",korea:"history",water:"history"};
+const PSUB={signal:"history",peace:"history",histm:"history",postm:"history",hsbc:"history",pearlm:"history",pearl:"landmark",shtower:"landmark",jinmao:"landmark",swfc:"landmark",garden:"landmark",njroad:"street",harmay:"beauty",out:"outlet",dept:"dept",marzo:"dessert",egg:"morning",market:"morning",bund:"night",cruise:"night",yu:"night",xin:"street",tian:"street",wu:"street",korea:"history",water:"trip"};
 PTS.forEach(p=>{p.sub=PSUB[p.id]||(p.b&&BR_SUB[p.b])||""});
 PTS.forEach(p=>{p.cat=PCAT[p.id]||(p.b&&BR_CAT[p.b])||"sight";p.note=PNOTE[p.id]||(p.b&&BR_NOTE[p.b])||""});
 PTS.forEach(p=>p.col=p.days.length?DAYC[p.days.find(d=>d!=="a")||"a"][1]:"#9ca3af");
@@ -1013,7 +1020,7 @@ function renderList(){
     h+=`<li class="grp">${t} <span>${arr.length}</span></li>`;
     h+=arr.map(p=>`<li class="it">
       <span class="md" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span>
-      <button class="nm" data-copy="${esc(p.cn)}"><b>${esc(p.ko)}</b>${p.note?`<span class="nt">${esc(p.note)}</span>`:""}<span class="cn">${esc(p.cn)}</span></button>
+      <button class="nm" data-fly="${p.id}"><b>${esc(p.ko)}</b>${p.note?`<span class="nt">${esc(p.note)}</span>`:""}<span class="cn">${esc(p.cn)}</span></button>
       <span class="tg">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}</em>`).join("")}<em class="ct">${CAT_NM[p.cat].split(" ")[0]}</em>${p.ap?`<em class="ap">근사</em>`:""}</span>
       <span class="gos"><a class="pho" href="${naverBlog(p)}" target="_blank" rel="noopener" aria-label="네이버 후기 사진">📷</a><button class="go" data-fly="${p.id}" aria-label="지도에서 보기">⌖</button></span></li>`).join("");
   });
@@ -1027,28 +1034,33 @@ function renderList(){
 }
 
 /* ========== 마커/팝업 ========== */
-const nq=p=>"상하이 "+p.ko.replace(/[()·]/g," ").replace(/\s+/g," ").trim();
-const naverBlog=p=>"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_opt&nso=so%3Add%2Cp%3Aall&query="+encodeURIComponent(nq(p));
+const KW={hotel:"호텔샬레 상하이",egg:"상하이 지단빙",bao:"상하이 대호춘 생전",water:"상하이 주가각",fish:"상하이 강변성외",bund:"상하이 와이탄 야경",cruise:"황푸강 유람선",market:"상하이 재래시장 아침",tian:"상하이 티엔즈팡",dim:"상하이 점도덕",korea:"상해 임시정부청사",xin:"상하이 신천지",lil:"릴리안 에그타르트",dept:"상하이 제일백화점",mini:"상하이 미니소랜드",yu:"상하이 예원 야경",dump:"남상만두점 예원",lamb:"상하이 양꼬치 很久以前",wu:"상하이 우캉맨션",marzo:"상하이 13DE MARZO 곰돌이",grand:"상하이 와이포지아",hema:"상하이 허마셴셩",rt:"상하이 따룬파",out:"상하이 플로렌티아빌리지",pot:"상하이 하이디라오",air:"푸동공항 제2터미널",harmay:"상하이 HARMAY 화장품",pearl:"상하이 동방명주",shtower:"상하이타워 전망대",jinmao:"상하이 진마오타워",swfc:"상하이 세계금융센터 전망대",garden:"상하이 외백도교",njroad:"상하이 난징동루",signal:"상하이 와이탄 신호대",peace:"상하이 평화반점",histm:"상하이 역사박물관",postm:"상하이 우정박물관",hsbc:"상하이 와이탄 HSBC 빌딩",pearlm:"동방명주 도시역사발전진열관",sal1:"상하이 살로몬 신천지",sal2:"상하이 살로몬 안푸루",sal3:"상하이 플로렌티아빌리지 살로몬",rt2:"상하이 따룬파 핑싱관",rt3:"상하이 따룬파 장강",holi1:"상하이 홀리랜드 수건케이크",holi2:"상하이 홀리랜드 수건케이크",hdl2:"상하이 하이디라오 인민광장"};
+const BR_KW={dahuchun:"상하이 대호춘 생전",lilian:"릴리안 에그타르트",miniso:"상하이 미니소",wpj:"상하이 와이포지아",hdl:"상하이 하이디라오",salomon:"상하이 살로몬",nanxiang:"남상만두점",rt:"상하이 따룬파",hema:"상하이 허마셴셩",ddd:"상하이 점도덕",jbcw:"상하이 강변성외",hjyq:"상하이 양꼬치 很久以前",holi:"상하이 홀리랜드 수건케이크"};
+const nq=p=>KW[p.id]||(p.b&&BR_KW[p.b])||("상하이 "+p.ko.replace(/[()·]/g," ").replace(/\s+/g," ").trim());
+const naverBlog=p=>"https://search.naver.com/search.naver?ssc=tab.blog.all&query="+encodeURIComponent(nq(p));
+const naverBlogNew=p=>"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_opt&nso=so%3Add%2Cp%3Aall&query="+encodeURIComponent(nq(p));
 const naverImg=p=>"https://search.naver.com/search.naver?where=image&query="+encodeURIComponent(nq(p));
 function popup(p){
   return `<b class="pk">${esc(p.ko)}</b>
-  <button class="pcn cn" data-copy="${esc(p.cn)}">${esc(p.cn)}<small>복사</small></button>
+  <div class="pcn cn">${esc(p.cn)}</div>
   ${p.note?`<div class="pnt">${CAT_NM[p.cat]} · ${esc(p.note)}</div>`:""}
   <div class="pad cn">${esc(p.addr)}</div>
-  <div class="pt">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}${d==="lm"||d==="todo"?"":" 일정"}</em>`).join("")}${p.b?`<em style="color:#7c5a12;background:#fbf1df">${esc(BR[p.b].ko)} 지점</em>`:""}${p.ap?`<em class="ap">근사 위치</em>`:""}</div>
+  <div class="pt">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}${["lm","todo","hs"].includes(d)?"":" 일정"}</em>`).join("")}${p.b?`<em style="color:#7c5a12;background:#fbf1df">${esc(BR[p.b].ko)} 지점</em>`:""}${p.ap?`<em class="ap">근사 위치</em>`:""}</div>
   <div class="pb">
     <a class="btn pri" href="${amapSearch(p.cn+" "+p.addr,p)}" target="_blank" rel="noopener">고덕지도</a>
     <button class="btn red" data-drv="${p.id}">기사에게 보여주기</button>
+    <button class="btn" data-copy="${esc(p.cn)}">이름 복사</button>
     <button class="btn" data-copy="${esc(p.cn+" "+p.addr)}">주소 복사</button>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.cn+" 上海")}" target="_blank" rel="noopener">구글맵</a>
-    <a class="btn nv" href="${naverBlog(p)}" target="_blank" rel="noopener">📷 블로그 후기 (최신순)</a>
+    <a class="btn nv" href="${naverBlog(p)}" target="_blank" rel="noopener">📷 블로그 후기</a>
     <a class="btn nv" href="${naverImg(p)}" target="_blank" rel="noopener">🖼 사진 보기</a>
+    <a class="btn wide2" href="${naverBlogNew(p)}" target="_blank" rel="noopener">최신 후기만 보기 · 검색어 "${esc(nq(p))}"</a>
     ${p.b?`<a class="btn wide" href="${amapSearch(BR[p.b].cn,p)}" target="_blank" rel="noopener">근처 다른 ${esc(BR[p.b].ko)} 찾기 (고덕) ↗</a>`:""}
   </div>`;
 }
 function marker(p){
   const icon=L.divIcon({className:"mk"+(p.branch?" mk-br":""),iconSize:null,
-    html:`<span class="mk-dot" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span><span class="mk-lb" style="background:${p.branch?"#4b5563":p.col}" data-copy="${esc(p.cn)}">${esc(p.ko)}</span>`});
+    html:`<span class="mk-dot" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span><span class="mk-lb" style="background:${p.branch?"#4b5563":p.col}">${esc(p.ko)}</span>`});
   const m=L.marker(ll(p),{icon,riseOnHover:true,zIndexOffset:p.branch?0:600});
   m.bindPopup(()=>popup(p),{maxWidth:290,autoPanPaddingTopLeft:[10,215],autoPanPaddingBottomRight:[60,120]});
   return m;
