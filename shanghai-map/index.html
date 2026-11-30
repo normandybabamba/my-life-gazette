@@ -730,6 +730,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .nm .nt{font-size:12.5px;color:#7c5a12;line-height:1.35;margin:1px 0}
 .tg em.ct{background:none;padding:0;font-size:13px}
 .pnt{font-size:13px;color:#7c5a12;font-weight:700;margin:4px 0 2px}
+.gdi{font-style:normal;font-size:11px;font-weight:800;color:#6d28d9;background:#f3efff;padding:0 5px;border-radius:5px}
 .nm .cn{font-size:13px;color:var(--sub);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nm:active{opacity:.55}
 .tg{display:flex;flex-wrap:wrap;gap:3px;justify-content:flex-end;max-width:96px}
@@ -771,6 +772,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .btn.pri{background:var(--navy);color:#fff!important}
 .btn.red{background:var(--red);color:#fff!important}
 .btn.nv{background:#e7f8ec;color:#03a94d!important}
+.gd{margin:8px 0 6px;background:#f6f3ff;border:1px solid #e4dcff;border-radius:10px;padding:7px 10px}
+.gd summary{font-weight:800;font-size:13.5px;color:#5b21b6;cursor:pointer;list-style:none}
+.gd summary::-webkit-details-marker{display:none}
+.gd summary:after{content:" ▾"}.gd:not([open]) summary:after{content:" ▸"}
+.gd ul{margin:6px 0 0;padding-left:17px;font-size:13px;line-height:1.55;color:#312e81;max-height:38vh;overflow:auto}
+.gd li{margin-bottom:3px}
 .btn.wide2{grid-column:1/-1;background:none;color:#03a94d!important;font-size:12px;padding:4px}
 .btn.wide{grid-column:1/-1;background:var(--gold-soft);color:#7c5a12!important}
 
@@ -1020,7 +1027,7 @@ function renderList(){
     h+=`<li class="grp">${t} <span>${arr.length}</span></li>`;
     h+=arr.map(p=>`<li class="it">
       <span class="md" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span>
-      <button class="nm" data-fly="${p.id}"><b>${esc(p.ko)}</b>${p.note?`<span class="nt">${esc(p.note)}</span>`:""}<span class="cn">${esc(p.cn)}</span></button>
+      <button class="nm" data-fly="${p.id}"><b>${esc(p.ko)}</b>${p.note?`<span class="nt">${esc(p.note)}</span>`:""}<span class="cn">${esc(p.cn)}${guideOf(p)?' <i class="gdi">📖 가이드</i>':""}</span></button>
       <span class="tg">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}</em>`).join("")}<em class="ct">${CAT_NM[p.cat].split(" ")[0]}</em>${p.ap?`<em class="ap">근사</em>`:""}</span>
       <span class="gos"><a class="pho" href="${naverBlog(p)}" target="_blank" rel="noopener" aria-label="네이버 후기 사진">📷</a><button class="go" data-fly="${p.id}" aria-label="지도에서 보기">⌖</button></span></li>`).join("");
   });
@@ -1036,6 +1043,56 @@ function renderList(){
 /* ========== 마커/팝업 ========== */
 const KW={hotel:"호텔샬레 상하이",egg:"상하이 지단빙",bao:"상하이 대호춘 생전",water:"상하이 주가각",fish:"상하이 강변성외",bund:"상하이 와이탄 야경",cruise:"황푸강 유람선",market:"상하이 재래시장 아침",tian:"상하이 티엔즈팡",dim:"상하이 점도덕",korea:"상해 임시정부청사",xin:"상하이 신천지",lil:"릴리안 에그타르트",dept:"상하이 제일백화점",mini:"상하이 미니소랜드",yu:"상하이 예원 야경",dump:"남상만두점 예원",lamb:"상하이 양꼬치 很久以前",wu:"상하이 우캉맨션",marzo:"상하이 13DE MARZO 곰돌이",grand:"상하이 와이포지아",hema:"상하이 허마셴셩",rt:"상하이 따룬파",out:"상하이 플로렌티아빌리지",pot:"상하이 하이디라오",air:"푸동공항 제2터미널",harmay:"상하이 HARMAY 화장품",pearl:"상하이 동방명주",shtower:"상하이타워 전망대",jinmao:"상하이 진마오타워",swfc:"상하이 세계금융센터 전망대",garden:"상하이 외백도교",njroad:"상하이 난징동루",signal:"상하이 와이탄 신호대",peace:"상하이 평화반점",histm:"상하이 역사박물관",postm:"상하이 우정박물관",hsbc:"상하이 와이탄 HSBC 빌딩",pearlm:"동방명주 도시역사발전진열관",sal1:"상하이 살로몬 신천지",sal2:"상하이 살로몬 안푸루",sal3:"상하이 플로렌티아빌리지 살로몬",rt2:"상하이 따룬파 핑싱관",rt3:"상하이 따룬파 장강",holi1:"상하이 홀리랜드 수건케이크",holi2:"상하이 홀리랜드 수건케이크",hdl2:"상하이 하이디라오 인민광장"};
 const BR_KW={dahuchun:"상하이 대호춘 생전",lilian:"릴리안 에그타르트",miniso:"상하이 미니소",wpj:"상하이 와이포지아",hdl:"상하이 하이디라오",salomon:"상하이 살로몬",nanxiang:"남상만두점",rt:"상하이 따룬파",hema:"상하이 허마셴셩",ddd:"상하이 점도덕",jbcw:"상하이 강변성외",hjyq:"상하이 양꼬치 很久以前",holi:"상하이 홀리랜드 수건케이크"};
+/* ========== 가이드 (말할 거리) ========== */
+const GUIDE={
+ hotel:["2021년 문을 연 부티크 호텔. 한커우루(汉口路)에 있음","인민광장역 도보 약 6분, 길 하나 건너면 난징동루 보행가","와이탄까지 걸어서 15분 안팎"],
+ egg:["지단빙(鸡蛋饼): 얇은 밀가루 반죽에 계란을 부쳐 소스를 바르고 유탸오(튀긴 빵)·햄 등을 말아 먹는 상하이 대표 아침 길거리 음식","젠빙궈쯔(煎饼果子)는 톈진식 전병. 비슷하지만 녹두 반죽을 씀","딩싱루 6호 노점은 외국인 관광객 사이 SNS로 유명해진 곳 → 줄 서는 경우 많음"],
+ bao:["생전(生煎): 바닥을 기름에 지져 바삭하게 굽고 속에 육즙이 든 상하이식 '군만두형 소룡포'","먹는 법: 윗부분을 살짝 깨물어 육즙부터 마시고 먹기 → 매우 뜨거우니 주의","대호춘(大壶春)은 1930년대에 시작한 상하이 노포 생전 브랜드"],
+ water:["주가각(朱家角): 약 1,700년 역사의 수향마을(물의 마을). 상하이 서쪽 칭푸구","팡성교(放生桥): 1571년 명나라 때 지은 상하이 최대 5공(구멍 5개) 돌다리. '물고기를 놓아주는 다리'라는 뜻","명·청 시대 쌀·면화 교역으로 번성한 시장 마을. 베이다제(北大街)가 옛 상점 거리"],
+ fish:["쓰촨식 생선 통구이(烤鱼) 체인","오위(乌鱼, 가물치)를 통째로 구운 뒤 마라·마늘 소스에 채소와 함께 끓이며 먹는 방식","4명이면 큰 생선 1마리 + 감자·연근·면 사이드 추가가 무난"],
+ bund:["외탄(外滩) = '바깥 강변'. 황푸강 서쪽 약 1.5km 강변길","1843년 개항 후 영국·미국 조계가 되면서 은행·무역회사 건물이 들어섬 → 고딕·바로크·르네상스·아르데코 양식이 섞여 '만국건축박람군'이라 부름","강 건너편이 루자쭈이 마천루 → '과거(와이탄)와 현재(루자쭈이)가 마주 보는 구도'가 상하이 야경의 핵심","건물 조명은 대략 18:00~22:00"],
+ cruise:["황푸강(黄浦江): 상하이를 가로지르는 길이 약 114km의 강","배 위에서 왼쪽 와이탄 옛 건물들과 오른쪽 루자쭈이 마천루를 한 번에 감상","십육포(十六铺)는 청나라 때부터 상하이를 대표하던 부두 지역"],
+ market:["현지 주민들이 장을 보는 재래시장(菜市场). 관광지가 아닌 '진짜 상하이 아침' 체험","라오창빙(老羌饼): 두툼하게 구운 파 전병, 상하이 사람들의 아침 메뉴"],
+ tian:["1930년대 석고문(石库门) 주택 골목을 개조한 예술·상점 거리","원래 공장·주거 골목 → 1999년 화가 천이페이(陈逸飞) 등 예술가 작업실이 들어오며 유명해짐","미로 같은 좁은 골목에 공예품·기념품 가게·카페가 빽빽함"],
+ dim:["광둥식 딤섬 체인. 광둥의 아침 문화 '얌차(饮茶)': 차를 마시며 딤섬 여러 개를 나눠 먹음","추천: 하가우(새우만두 虾饺), 슈마이(烧卖), 홍미창펀(붉은 쌀 창펀)"],
+ korea:["1926~1932년 대한민국 임시정부가 사용한 청사 (임시정부는 1919년 상하이에서 수립)","1932년 윤봉길 의사의 훙커우공원 의거 이후 일본의 탄압이 심해져 임시정부가 상하이를 떠남","내부: 김구 선생 집무실·회의실·당시 사진과 자료. 여권 지참, 입장료 ¥20"],
+ xin:["석고문 골목을 복원해 2001년 문을 연 쇼핑·식당 거리","북리(北里) = 옛 석고문 건물 그대로, 남리(南里) = 유리 외관의 현대식 쇼핑몰","바로 옆 '중국공산당 제1차 전국대표대회 회지(一大会址)' = 1921년 공산당 창당대회 장소"],
+ lil:["상하이에서 유명한 에그타르트 체인","포르투갈식(에그타르트 표면이 살짝 그을린 스타일), 갓 구운 걸 바로 먹는 게 맛있음"],
+ dept:["1936년 문을 연 '대신백화점(大新公司)' 건물","옛 난징루 '4대 백화점'(선시·융안·신신·대신) 중 하나","지금은 식당가로도 유명: B관 5층 하이디라오, 6층 양꼬치"],
+ mini:["미니소(名创优品): 2013년 광저우에서 시작한 중국 생활잡화 브랜드","'IP乐园' = 캐릭터 굿즈 특화 대형 매장. 디즈니·산리오 등 라이선스 상품 위주","한국 다이소 느낌이지만 캐릭터 굿즈 비중이 훨씬 큼"],
+ yu:["예원(豫园): 1559년 명나라 관리 반윤단(潘允端)이 부모님을 위해 지은 개인 정원","'예(豫)'는 평안·안태라는 뜻 → '부모님을 편안하고 기쁘게 해드린다'는 의미","구곡교(九曲桥): 지그재그 다리. '귀신은 직선으로만 다닌다'는 속설에서 유래","이 일대는 옛 상하이 성곽 안 중심지 → 밤 조명이 화려함 (정원 내부 입장은 별도 유료)"],
+ dump:["남상(南翔)은 상하이 교외 마을 이름. 소룡포(샤오롱바오)의 발상지로 알려짐","예원점은 1900년 문을 연 노포","게살 빨대만두(蟹黄灌汤包): 큰 만두에 빨대를 꽂아 국물부터 마심","소룡포 먹는 법: 숟가락에 올려 피를 살짝 터뜨려 육즙 먼저 → 생강채·식초와 함께"],
+ lamb:["很久以前(헌지우이치엔) = '아주 오래전에'라는 뜻. 신장·내몽골식 양꼬치 체인","테이블 위 거치대에 꼬치를 올려 자동으로 돌려 굽는 방식"],
+ wu:["우캉맨션(武康大楼): 1924년 헝가리계 건축가 라슬로 후데크(邬达克) 설계. 원래 이름 '노르망디 아파트'","뱃머리처럼 생긴 삼각형 건물. 옛 프랑스 조계 대표 건축물이자 사진 명소","주변 우캉루·안푸루: 플라타너스 가로수 길, 카페·편집숍 거리"],
+ marzo:["입구의 대형 곰인형과 곰인형을 함께 주는 음료로 SNS에서 유명한 카페","안푸루 인기 매장 → 대기 줄 감안"],
+ grand:["外婆家(와이포지아) = '외할머니 집'. 항저우에서 시작한 가성비 저장(浙江)요리 체인","추천: 차향닭(茶香鸡), 홍샤오러우(동파육 비슷한 간장 삼겹 조림), 마파두부"],
+ hema:["알리바바가 만든 신선식품 마트. 앱 주문 30분 배달로 유명","중국 과자·차·견과 등 선물용 간식 쇼핑에 좋음"],
+ rt:["따룬파(大润发, RT-Mart): 대만계로 시작한 중국 대형마트 체인. 1998년 상하이에 첫 매장","핑싱관점은 한국인 사이 '면세점 연장'으로 유명. 하루 한국인 200~300명 방문","인기 품목: 싼즈쑹수 마카다미아(한국의 반값), 견과·과자·차"],
+ out:["이탈리아 마을처럼 꾸민 명품·스포츠 아울렛","3기 구역에 살로몬 입점 (개장 공지 기준)"],
+ pot:["하이디라오(海底捞): 1994년 쓰촨 젠양에서 시작한 훠궈 체인. 서비스로 유명(대기 중 간식·네일 등)","탕 반반(원앙탕) 추천: 마라탕 + 버섯/토마토탕"],
+ air:["푸동국제공항: 상하이의 국제선 중심 공항","제주항공은 제2터미널(T2). 출국 2~3시간 전 도착"],
+ harmay:["话梅(화메이) = 말린 매실 간식 이름. 2017년 안푸루에 창고형 첫 매장을 연 화장품 편집숍","창고처럼 철제 선반에 진열하는 인테리어가 특징","수입 브랜드 화장품·향수, 소용량 샘플(小样) 상품이 많은 것으로 유명"],
+ holi1:["好利来(홀리랜드): 1992년 시작한 중국 베이커리 체인","수건케이크(毛巾卷): 얇은 크레이프를 수건처럼 접어 크림을 채운 롤케이크. 약 ¥32","보냉백 포장 시 기내 반입 가능(약 3시간 유지), 유통기한 약 3일"],
+ pearl:["동방명주(东方明珠): 1994년 완공, 높이 468m 방송탑","크고 작은 구슬 11개 디자인은 당나라 시 '大珠小珠落玉盘(큰 구슬 작은 구슬이 옥쟁반에 떨어지네)'에서 따옴","259m 유리바닥 전망대(스카이워크)가 명물"],
+ shtower:["상하이 타워(上海中心大厦): 높이 632m, 중국에서 가장 높은 빌딩","건물이 꽈배기처럼 비틀린 나선형 → 바람 저항을 줄이는 설계","118층 전망대, 세계 최고 수준 속도의 엘리베이터"],
+ jinmao:["진마오 타워(金茂大厦): 1999년 완공, 높이 420.5m","중국 전통 불탑을 본뜬 디자인","중국에서 길한 숫자 8 → 88층"],
+ swfc:["상하이 세계금융센터: 2008년 완공, 높이 492m","꼭대기 사다리꼴 구멍 때문에 '병따개 빌딩'","원래 원형 구멍이었으나 일장기를 연상시킨다는 반대로 모양을 바꿨다는 일화"],
+ garden:["와이바이두교(外白渡桥, 가든 브리지): 1907년 완공, 중국 최초의 전강(全鋼) 구조 다리","쑤저우강이 황푸강과 만나는 하구에 있음. 영화·드라마 단골 촬영지","다리 위에서 와이탄 건물군 전체가 한눈에 들어옴"],
+ njroad:["난징루: 1851년 시작된 '대마로(大马路)'. 중국 최초의 근대 상업거리 중 하나","옛 '4대 백화점'이 있던 거리 (제일백화점 = 옛 대신백화점)","2020년 보행가가 와이탄까지 연장됨"],
+ signal:["외탄 신호대: 1884년 세운 기상·시보 신호탑. 철공을 올리고 내려 배들의 항해 시계를 맞춰줌","1907년 약 50m 탑으로 재건, 1993년 도로 확장 때 탑 전체를 강 쪽으로 22.4m 통째로 옮김","1995년 와이탄 100년 역사 진열실 개관. 최근 리뉴얼: 1층 역사관·기념품, 2층 카페, 10:00~22:00"],
+ peace:["평화반점: 1929년 유대계 영국 부호 빅터 사순이 지은 '사순 빌딩', 당시 별명 '극동 제일 빌딩'","녹색 피라미드 동판 지붕이 와이탄 스카이라인의 상징. 남루(南楼)는 1908년 건물","쑨원·찰리 채플린·루쉰 등이 다녀간 곳, 노년 재즈밴드로 유명","내부 박물관 9:00~19:00 (가이드 투어는 투숙객 대상 → 입장 가능 여부 확인)"],
+ histm:["옛 상하이 경마클럽(跑马总会) 건물(1934년 완공). 시계탑이 상징","'근대 상하이(1843~1949)' 전시: 개항·조계 시절 와이탄 역사 이해에 가장 좋음","무료, 9:00~17:00(16:00 입장 마감), 월요일 휴관"],
+ postm:["1924년 지은 상하이 우정총국 건물. 건물 자체가 전국 중점 문화재","1949년 상하이 해방 전투 때의 총알 자국이 남아 있음","옥상정원에서 와이탄·루자쭈이 전망. 무료, 수·목·토·일 9:00~17:00"],
+ hsbc:["와이탄 12호 옛 HSBC(홍콩상하이은행) 빌딩, 1923년 완공","'수에즈 운하에서 베링해협까지 가장 화려한 건물'이라 불림","팔각홀 돔 천장 모자이크가 명물. 문화대혁명 때 회칠로 덮여 오히려 보존됐다는 일화","내부는 지정 개방일에만 공개 → 12월 개방 여부 확인"],
+ pearlm:["동방명주 1층(지하)에 있는 근대 상하이 변천사 박물관, 전시 면적 약 1만㎡","옛 상하이 거리·전차·상점을 실물 크기로 재현 → 와이탄 이야기와 연결하기 좋음"]
+};
+const BR_GUIDE={
+ dahuchun:GUIDE.bao, lilian:GUIDE.lil, miniso:["미니소(名创优品): 2013년 광저우에서 시작한 중국 생활잡화 브랜드","생활용품·캐릭터 굿즈 위주, 한국 다이소와 비슷한 느낌"],
+ wpj:GUIDE.grand, hdl:GUIDE.pot, nanxiang:GUIDE.dump, rt:GUIDE.rt, hema:GUIDE.hema, ddd:GUIDE.dim, jbcw:GUIDE.fish, hjyq:GUIDE.lamb, holi:GUIDE.holi1,
+ salomon:["살로몬(Salomon): 프랑스 아웃도어 브랜드. 트레일러닝화·가방이 중국에서도 인기","신천지 플래그십은 2024년 10월 개장, 중국 내 판매 전 품목 취급 매장"]
+};
+const guideOf=p=>GUIDE[p.id]||(p.b&&BR_GUIDE[p.b])||null;
+
 const nq=p=>KW[p.id]||(p.b&&BR_KW[p.b])||("상하이 "+p.ko.replace(/[()·]/g," ").replace(/\s+/g," ").trim());
 const naverBlog=p=>"https://search.naver.com/search.naver?ssc=tab.blog.all&query="+encodeURIComponent(nq(p));
 const naverBlogNew=p=>"https://search.naver.com/search.naver?ssc=tab.blog.all&sm=tab_opt&nso=so%3Add%2Cp%3Aall&query="+encodeURIComponent(nq(p));
@@ -1056,13 +1113,13 @@ function popup(p){
     <a class="btn nv" href="${naverImg(p)}" target="_blank" rel="noopener">🖼 사진 보기</a>
     <a class="btn wide2" href="${naverBlogNew(p)}" target="_blank" rel="noopener">최신 후기만 보기 · 검색어 "${esc(nq(p))}"</a>
     ${p.b?`<a class="btn wide" href="${amapSearch(BR[p.b].cn,p)}" target="_blank" rel="noopener">근처 다른 ${esc(BR[p.b].ko)} 찾기 (고덕) ↗</a>`:""}
-  </div>`;
+  </div>  ${guideOf(p)?`<details class="gd" open><summary>📖 가이드</summary><ul>${guideOf(p).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`:""}`;
 }
 function marker(p){
   const icon=L.divIcon({className:"mk"+(p.branch?" mk-br":""),iconSize:null,
     html:`<span class="mk-dot" style="background:${p.branch?"#fff":p.col};border-color:${p.col}"></span><span class="mk-lb" style="background:${p.branch?"#4b5563":p.col}">${esc(p.ko)}</span>`});
   const m=L.marker(ll(p),{icon,riseOnHover:true,zIndexOffset:p.branch?0:600});
-  m.bindPopup(()=>popup(p),{maxWidth:290,autoPanPaddingTopLeft:[10,215],autoPanPaddingBottomRight:[60,120]});
+  m.bindPopup(()=>popup(p),{maxWidth:290,maxHeight:Math.round(innerHeight*0.58),autoPanPaddingTopLeft:[10,215],autoPanPaddingBottomRight:[60,120]});
   return m;
 }
 function fit(first){
