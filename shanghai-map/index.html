@@ -939,14 +939,14 @@ const RAW=[
  ["rt9","따룬파 쑹장점","大润发(松江店)","上海市松江区茸梅路600号",31.03996,121.24233,[],"rt"],
 ];
 const PTS=RAW.map(r=>({id:r[0],ko:r[1],cn:r[2],addr:r[3],lat:r[4],lng:r[5],days:r[6],b:r[7],ap:!!r[8],branch:!r[6].length&&!!r[7]}));
-const CAT_NM={all:"전체",shop:"🛍 쇼핑",food:"🍜 먹거리",sight:"📍 관광지",stay:"🏨 숙소·호텔"};
+const CAT_NM={all:"전체",shop:"🛍 쇼핑",food:"🍜 먹거리",cafe:"☕ 카페",sight:"📍 관광지",stay:"🏨 숙소·호텔"};
 const BR_CAT={dahuchun:"food",lilian:"food",miniso:"shop",wpj:"food",hdl:"food",salomon:"shop",nanxiang:"food",rt:"shop",hema:"shop",ddd:"food",jbcw:"food",hjyq:"food",holi:"food"};
 const BR_NOTE={dahuchun:"생전(바닥 바삭한 군만두형 소룡포) 맛집",lilian:"에그타르트 전문점",miniso:"생활잡화·캐릭터 굿즈 매장",wpj:"항저우식 가정요리 체인 · 가성비",hdl:"훠궈(중국식 샤브샤브) 체인",salomon:"아웃도어 신발·가방 매장",nanxiang:"소룡포·게살 빨대만두",rt:"대형마트 · 과자·차·견과 대량 구매",hema:"알리바바 신선식품 마트 · 간식·차",ddd:"광둥식 딤섬 체인",jbcw:"생선 통구이(오위) 체인",hjyq:"신장식 양꼬치 체인",holi:"수건케이크·베이커리 체인"};
-const PCAT={signal:"sight",peace:"sight",histm:"sight",postm:"sight",hsbc:"sight",pearlm:"sight",pearl:"sight",shtower:"sight",jinmao:"sight",swfc:"sight",garden:"sight",njroad:"sight",hotel:"stay",air:"stay",egg:"food",market:"food",water:"sight",bund:"sight",cruise:"sight",tian:"sight",korea:"sight",xin:"sight",yu:"sight",wu:"sight",dept:"shop",out:"shop",harmay:"shop",marzo:"food"};
+const PCAT={marzo:"cafe",signal:"sight",peace:"sight",histm:"sight",postm:"sight",hsbc:"sight",pearlm:"sight",pearl:"sight",shtower:"sight",jinmao:"sight",swfc:"sight",garden:"sight",njroad:"sight",hotel:"stay",air:"stay",egg:"food",market:"food",water:"sight",bund:"sight",cruise:"sight",tian:"sight",korea:"sight",xin:"sight",yu:"sight",wu:"sight",dept:"shop",out:"shop",harmay:"shop"};
 const PNOTE={signal:"와이탄 역사 전시 · 1884년 신호탑 · 10:00–22:00 · 2층 카페",peace:"1929년 화무반점 역사 박물관 · 9:00–19:00 (비투숙객 입장 확인)",histm:"근대 상하이·조계 역사 · 무료 · 9:00–17:00 · 월 휴관",postm:"1924년 건물 · 옥상정원 와이탄 뷰 · 무료 · 수목토일",hsbc:"와이탄 12호 · 돔 천장 모자이크 · 내부는 지정 개방일만",pearlm:"근대 상하이 변천사 박물관 · 동방명주 1층",pearl:"푸둥 대표 방송탑 · 전망대 · 와이탄 건너편 야경 주인공",shtower:"중국 최고층 632m · 118층 전망대",jinmao:"탑 모양 초고층 빌딩 · 88층 전망대",swfc:"병따개 모양 빌딩 · 고층 전망대",garden:"1907년 철교 · 와이탄 북쪽 끝 사진 명소",njroad:"상하이 대표 쇼핑 보행거리 · 호텔에서 바로",hotel:"숙소 3박 · 인민광장역 도보 6분",air:"귀국 공항 · 제주항공 국제선 T2",egg:"아침 노점 · 지단빙(계란전병)·젠빙",market:"현지 재래시장 · 아침 노점·라오창빙",water:"물의 마을 · 수로·돌다리·나룻배",bund:"강변 야경 산책로 · 무료",cruise:"황푸강 야간 유람선 타는 곳",tian:"좁은 골목 상점가 · 기념품·공예품",korea:"대한민국 임시정부 청사 · 입장 ¥20",xin:"석고문 골목 쇼핑·카페 거리",yu:"전통 정원·상가 · 야경 명소",wu:"사진 명소 건물 · 우캉루 산책",dept:"백화점 · 하이디라오·양꼬치 입점",out:"명품·스포츠 아울렛 · 살로몬 입점",harmay:"창고형 화장품 편집숍 · 수입 화장품·향수",marzo:"곰인형 같이 주는 음료 카페",mini:"미니소 플래그십 · 캐릭터 굿즈 대형 매장",sal3:"살로몬 아울렛 매장 · 할인가",rt2:"대형마트 · 한국인 많이 가는 곳·택스리펀 가능",rt3:"대형마트 · 지하 1층 · 금과루역 2번 출구 300m",lamb:"신장식 양꼬치 · 제일백화점 B관 6층",hdl2:"훠궈 · 제일백화점 B관 5층 · 새벽까지 영업"};
-const SUB_NM={shop:{all:"쇼핑 전체",mart:"대형마트",beauty:"화장품",goods:"잡화·굿즈",outlet:"신발·아울렛",dept:"백화점"},food:{all:"먹거리 전체",meal:"식당",dumpling:"만두·생전",dessert:"디저트·카페",morning:"아침·시장"},sight:{all:"관광지 전체",landmark:"랜드마크",history:"역사·박물관",night:"야경",street:"거리·골목",trip:"근교"}};
+const SUB_NM={cafe:{all:"카페 전체",S:"스타벅스",L:"루이싱 커피",H:"헤이티",C:"차백도",B:"차지",etc:"개별 카페"},shop:{all:"쇼핑 전체",mart:"대형마트",beauty:"화장품",goods:"잡화·굿즈",outlet:"신발·아울렛",dept:"백화점"},food:{all:"먹거리 전체",meal:"식당",dumpling:"만두·생전",dessert:"디저트·카페",morning:"아침·시장"},sight:{all:"관광지 전체",landmark:"랜드마크",history:"역사·박물관",night:"야경",street:"거리·골목",trip:"근교"}};
 const BR_SUB={rt:"mart",hema:"mart",miniso:"goods",salomon:"outlet",wpj:"meal",hdl:"meal",jbcw:"meal",ddd:"meal",hjyq:"meal",dahuchun:"dumpling",nanxiang:"dumpling",lilian:"dessert",holi:"dessert"};
-const PSUB={signal:"history",peace:"history",histm:"history",postm:"history",hsbc:"history",pearlm:"history",pearl:"landmark",shtower:"landmark",jinmao:"landmark",swfc:"landmark",garden:"landmark",njroad:"street",harmay:"beauty",out:"outlet",dept:"dept",marzo:"dessert",egg:"morning",market:"morning",bund:"night",cruise:"night",yu:"night",xin:"street",tian:"street",wu:"street",korea:"history",water:"trip"};
+const PSUB={marzo:"etc",signal:"history",peace:"history",histm:"history",postm:"history",hsbc:"history",pearlm:"history",pearl:"landmark",shtower:"landmark",jinmao:"landmark",swfc:"landmark",garden:"landmark",njroad:"street",harmay:"beauty",out:"outlet",dept:"dept",egg:"morning",market:"morning",bund:"night",cruise:"night",yu:"night",xin:"street",tian:"street",wu:"street",korea:"history",water:"trip"};
 PTS.forEach(p=>{p.sub=PSUB[p.id]||(p.b&&BR_SUB[p.b])||""});
 PTS.forEach(p=>{p.cat=PCAT[p.id]||(p.b&&BR_CAT[p.b])||"sight";p.note=PNOTE[p.id]||(p.b&&BR_NOTE[p.b])||""});
 PTS.forEach(p=>p.col=p.days.length?DAYC[p.days.find(d=>d!=="a")||"a"][1]:"#9ca3af");
@@ -975,6 +975,7 @@ function visible(){
     if(!["all","br"].includes(fDay)&&!p.days.includes(fDay))return false;
     if(fCat!=="all"&&p.cat!==fCat)return false;
     if(fSub!=="all"&&p.sub!==fSub)return false;
+    if(fCat==="cafe"&&fSub!=="all"&&fSub!=="etc")return false;
     if(!q)return true;
     const bn=p.b?BR[p.b].ko+BR[p.b].cn:"";
     return (p.ko+p.cn+p.addr+bn+p.note).toLowerCase().includes(q);
@@ -985,10 +986,88 @@ function visible(){
 function renderChips(){
   $("#days").innerHTML=[["all","전체"],["25","25일"],["26","26일"],["27","27일"],["a","도착"],["todo","가볼 곳"],["br","일정 밖 지점"]]
     .map(([v,t])=>`<button class="ch" data-day="${v}" aria-pressed="${fDay===v}">${DAYC[v]?`<span class="dot" style="background:${DAYC[v][1]}"></span>`:""}${t}</button>`).join("");
-  $("#brands").innerHTML=Object.entries(CAT_NM).map(([k,t])=>`<button class="ch" data-cat="${k}" aria-pressed="${fCat===k}">${t}${k!=="all"?`<i>${PTS.filter(p=>p.cat===k).length}</i>`:""}</button>`).join("");
+  $("#brands").innerHTML=Object.entries(CAT_NM).map(([k,t])=>`<button class="ch" data-cat="${k}" aria-pressed="${fCat===k}">${t}${k!=="all"?`<i>${PTS.filter(p=>p.cat===k).length+(k==="cafe"?CAFES.length:0)}</i>`:""}</button>`).join("");
   const sn=SUB_NM[fCat];$("#subw").classList.toggle("on",!!sn);
   requestAnimationFrame(()=>{if(innerWidth>=900)$("#panel").style.top=($(".top").offsetHeight+12)+"px";else $("#panel").style.top=""});
-  $("#subs").innerHTML=sn?Object.entries(sn).map(([k,t])=>`<button class="ch" data-sub="${k}" aria-pressed="${fSub===k}">${t}${k!=="all"?`<i>${PTS.filter(p=>p.cat===fCat&&p.sub===k).length}</i>`:""}</button>`).join(""):"";
+  $("#subs").innerHTML=sn?Object.entries(sn).map(([k,t])=>`<button class="ch" data-sub="${k}" aria-pressed="${fSub===k}">${t}${k!=="all"?`<i>${fCat==="cafe"&&CBR[k]?CAFES.filter(c=>c.b===k).length:PTS.filter(p=>p.cat===fCat&&p.sub===k).length}</i>`:""}</button>`).join(""):"";
+}
+
+/* ========== 카페 체인 (OpenStreetMap 등록 매장) ========== */
+const CAFE_RAW="S1cvy1ffc~^南京东路;S1c2s1foo;S1bwh1cbc;S1bwe1cd7;S0xo40u6f;S1d5s1hh1;S1il61iqt;S1a351crt;S1a0q1crh;S1cnw1e5o~^陕西北路278;S1cl41e7k~^南京西路1170;S1clh1e4y;S1bsy1k5m;S1ay019um~^仙霞路333号;S155v1a0v;S1amb1c7t~^新华路123;S1bzh16gx;S1h7h0w24;S1aq01erj~^肇嘉浜路212;S1eh41d88;S1dqc1oj6;S1cbw1g4w;S1cis1g42;S1d0m1fpj;S172h163x;S1c0y1eel~^陕西南路37;S1dxl1h22;S0xzs0vy9;S0xxn0w2p;S1of50dns;S1o2i0d20;S19wp1d2y;S191y1cvl;S19a31d7h;S1ab61dov~^肇嘉浜路;S1bvk1b8v;S15iw16ze;S1bzb1i3x;S1ecw1eb7;S1bp51edn~^淮海中路1008-4;S1dcy1gk1;S1ce91kch;S1bad1bqu;S12ie1i7w;S11e21i0a;S13bz18bs;S19qw1dh4~^南丹东路No. 8;S1btw1eqr;S1af51cft;S1cuf1ert;S1cl51f3k;S1ajc1e53~^肇嘉浜路500-2;S1c291g2d~^湖滨路;S1cg51h1o;S1dk21gy2~^中山东一路365;S1dbm17e5;S1cip16hq;S1avy1f7u;S1crz16jc;S19y71czw;S1asd1cv4;S1eo51h1b;S1cet1fzr~^淮海中路138;S1db11ghe;S1cwg1exi;S16g024yt;S1ol807yu;S19ev1egq~^东安路599;S1ccr1k2d~^福山路;S1bo51fpc;S1fsp0scv;S1ci51eus;S1bpu1kta;S1bls1f5l;S1btn1bbd;S1abe19d0;S1fxe1m6x;S1cxu1dym~^新闸路1250;S1b0v1f95;S18o21bqu~^19;S123w18um;S1bxg1fcr;S1aam1b53;S1df41hu2;S1d521hhn;S15rr1u6i;S164i254u;S1a401czr~^衡山路890弄3号;S1m9d0z8i~^白银路68;S1lqr0z7a;S1bdd1jwe;S192a1h4y;S1asr176q;S1att1cil~^华山路1520;S1a9m1cs9;S0y0a1dx4;S130u19mw;S18tw1d9z~^中山南二路1089;H1b141fa8;S1a8u1ga0;S18ay1b6s~^桂林路402;S13m20jfm;S1col1bzn;S15fn1by2;S19k11d6z;S19w11d2n;S1ajj1oa8;S1ctc1era;S1bpq1eel~^淮海中路1008;S1ctf1g8o;S1dn21i8k;S1d941gi3;S1dlj1fia~^西藏北路18;S19uw1d97;S18h51cih;S1a5z1bou~^淮海西路676;S16g425ql;S192e1gls;S1bbg1mfv;S1b7c1c59~^延安西1166;S1b8b1c8w;S1a4a1bpu~^淮海西路519;S1b7o1lmt;S1b111mj1;S1be01mjw;S1b9m1c8u;S1f5x1ot1;S1d0o1axk;S1bs917u5;S1b4m17od;L18df1b0g;S1aw51ekd;S1blx1ez3;S1cus1c4y~^长寿路1017;S1dqr1d45;S18vk1jdp;S19bt1ia6;S1au11acc;S1pk31gxh;S1pc71gsp;S1pto1gi6;S1aks1cmx;S16ok25ij;S1chv1dwt;L1bdw1tj9~^高科东路;S198s1edh;L1bwn1bdw;S1e6d1e90;L1b8c1b9c;S1b0a1aix~^遵义路100;S1b6x1e0j;S1azb1ak9;S1d401ggk;L10wx1it6;L1b7r1997;S1a3x19ub;S1aid19c5;S1hwc13yn;S1h9a13rz~^银翔路819弄1号中暨大厦;S1jbs18tu;S1cez1djs;S1err1nyf~^张杨路3738;S1eu31nse~^张杨路3611;S1axi1fjt;S1cad1dgr;L1doq1djq;S1b4y1fvp~^徐家汇路193;S1d4i1e6q;S1do51dio;L1d5l1e6p;S1b861a8k;L1cdy1dfl;L1bh119mt;S1bc51a2c;L1bss1ei6;L1abx1b3v;S1e7p1hhg;H1b581a4f;S1b4p1a4d;S1ejq1fux;L1buf16dx;S1bug16lv;L1bzr16ue;S1a1813vx;S1grj1i86;S1da61d3h~^常德路1042;S1d2a1e1c;L1dx71evk;L1e2t1dfi;S1bwo1dj4;S1fp31gbz;S187117li~^吴中路1799;S1cxi1itb~^浦东南路855;L1bsa181i;L1c1o1ee7;S1bqy1ejm;S1ch41g83;S1c3e165r;S1as81c98;S1c8q1hqb;H1c3u16ai~Go^;L1c3f16bd;S1c2z16cb;H1dg21hom;H1d6k1fnl;S1d1j1i2v;S1dg91hp3;S1d9l1g4b~^福建中路353号;S1d3y1frs~Reserve^;S1anl1h8a;S15gm25zr;L1c6a167c;L1c4116b6;S19xi13d3;S1bqj181a;S19531cv4;S16w4162r;S19rq139e;S1a2j1dfq;S19ca1am9;S175j16ih;S11mb19vf;S1ief1i8s~大学路店^大学路318;L1ct61fb5;S15r71vhx~^申迪东路88号;S196s1c32;H1h7c0rm9;S1crw1640;L1bbs1cbh;S1c8t1e4r;L1c7m1e30;S1bef1dsg;S1fef1hgr;S1fds1hli;S1baz1aba;L1afs19er;S1bms1edo;H1a5h1bqm~Go^;S1afx1c6y;S1jcg1jck;S1amo1ajr;S1b1f11kb;S1c7g1daz;S1dm91een;S1bt71ehl;S1c7g1dma;S1bs01gg8;H1ces1hil~Go^;L1bkn1fq8;S1hcs0rj1;H1b271ahu;S1g2p1iee~^控江路2056;S1j5d1oje~^张扬北路3181;S1jih1ozx~^兰嵩路555号;S1a5219g5~Reserve^水城南路268;S1cp61j4d~^南泉北路58;S1ck91j1o~^张杨路500;S1fzr1ofx~^张杨北路801;S1j6r1opj~^启帆路517;S1hu30r0x;S1a5o1c49~^番禺路878;S0mfs0gdn~^北大街256号;S1ddg13sh;S14n61bnn;S1cv61iz3;S1dqe1ij6;S1d6a1hof;S1d371hp2;S1dpb1icn;S1djt1i92;S1dmk1i6b;S1cr21js1;S1cmq1iyi;S1cnz1j72~^南泉北路58;S1cld1jkz;S1cl71jhx;S1cs01knd;S1cmu1ivh;S1ciu1iqx;S1clg1jrm;S1h431hzx;S16x316ex;S1il41gxo;C1b1e11n7;S1ar810wh;S1ctd1css;S1d1j1d90;S1d5a1dg7;L1d361d8r;H1cak1dgl;S1c5s1flg~^淮海中路381 L2;S1b941fu5~^徐家汇路268 B1;S1aof13gj;H1bcd1383;S1bem13c0;S1cmc1him;L1dsm1e9d~^恒丰路329;L1e2k1e6g;L1ctm1gh7;S1dts1ffj;L1jdg1906;S0n252ej2;S18yp1euy;S19jq1a5s;S19ye19i8;L1bfq1rq6;L1be21rfl;L1b2k1rkx;L1b5v1rlz;L1aut1rlj;S1e341v3f;S18xn1lch~^成山路2525;S1e0z1gmg;H18j71j7m;S18jw1ja5;S1bjs18yg;H1bk418x9;L1ba518mq;S154e1cgc;S190p17mk;L18w218e5;L18mz17x3;L1bza1i46;S1ein1gid;L1ejd1gk7;S16k812oj;S18mf1jlg;S148p1e8q;S18wb1jdo;S17j71ia6;S1ath13ae;S1au813aa;H1b6l139o;S18un1hy4;S17791moa;S160a1jo6;L1db41ggb;S1dei1gg1;H1dev1ghu;L1e2u1dgn;H15z01jo9;S17og1ejg;S0yb41f5r;S1iuo1ibt;S1cws1fv3;C12901oo8;S15f116bq;S13so1oxu;S1aw91doq;L15xy1imy;S15u21ipb;S0z4t221v;L0ymt20lt;L148c1e8q;H1ckb1jri;S1clb1jq4;S1ciz1jsf;S18tl1kcr;H18ti1kbt;S141n1elv;S1ahf1wra;L16361hlf;L1cd81d8v;L1gx01dws;L16ra13ay;S1ats1l73;S18fd1lwz;S16zu14yu;L1dh91fyo;S1gub1bn0;S0xyr0y4i;S17b21ekz;S16rb1cdx;L16ru1ccu;S187g0mva;S1a3l1imz;S1bgo1kdx;S1bqf1bo7;S1erq1bh3;S0hii09j4;L0hih09m3;L1ljg1cig;H1lk91chx;L1eg21ifk;L1eim1gfg;L14as1nts;C12xv1q46;S1bkk1i24;S1olh1xfe;S1egp1k4f;L1eg11k5f;S1g5i1jut;C15qa1bjl;S19371ey3;L1mn40z6t;S1mkm0z1y;S0izi09m6;S0iqt08x4;H0iqj08y8;B0it608z4;S1aju12y8;L16rn1cog;S198g1x2u;S0h2o09hh;B0h2x09pu;L1c861e5a;L1cpj1dwi;S17an1n7p;L0j1408vz;S16vn1duz;S17fj0mj3;H17en0mil;L0y8s21gi;S1dfq1cn6;C0o0d0c1x;S1kw21iyf;B1kfy1i94;L1kfx1ibs;S1jzo1die;S1be11dtf;S1jbt18jl;H1jd51jdh;L1jdb1jd9;B1jdd1jbj;S1ez51gtv;H0yth22d5~惠南人民东路店^;S0y3t201u;S1ho41q5l;C0sm3202z;S0p3t1nfz;C0p7i1nsy;H0p7l1nvg;H141l1nop;S13wa1mz2;L13v71my6;B13tv1mzb;S0xfl1sac;L0xfn1s9m;H0xdr1sb5;L0ynr21d6;L0zxv2026;S0zx1201x;S0z8720xd;L18uk1iv8;C0hi609kd;C0gym09rm;H0h1709qu;S0iji0a2j;B0qfc06jh;S0qf706j6;S1dvl1ecs~^梅园路;S1duo1e26;S1ks91h1f;B17pj0wfd;L17pr0wc5;H17py0wcc;S1g681e14;S1gco1dy3;S1dbb1flk;S1dv21e7d;S1d2g1fj4;S1cue1f82;S1cn71et2;S1ay21f5d~^瑞金二路;S1cq61eme;S1dzm1e04~^天目西路437;S1dmr1czm~^长寿路261;C0iy2097h;S0h7h0ak5;S1e141ej5;S1f4k1hnb;L0olf1gi5;S1cuh1f17~^南京西路580;L0tiz1mjm;S0xt31p39;S1eju1ecl;C1kt01gxs~同济创园店^;S1ct81fbg;S1b731fv0;S18yf1flf;L0htq08xo;S1esr1ea2~^芷江西路518;S1a1o1d62;L1a3p1dh1;S1bmc1ghd~^西藏南路758-1;S1ekh1gi2;S1jgj1ig0;S19po1cy5;S1fep1tv9;L1fiz1tcb;L1fkm1tid;S1a5n2223;H1a0u222l;S1a1k225w;S1a1d227d;L0qd906zp;S180y1ch2;L18131ckv;B181q1chn;S18gn1cj8;L18fm1cjm;L0isu091l;S1glv1eeq;L0h9j09dk;S1ay91fxs~^丽园路718;S0ike079b;L17je1i9w;S1c961dj1;L1ddm1l03;S0aaa14di;S1cjd1ccu~^万航渡路750;S1gl81c21;S0gp6089l;L0gpu089l;C0hja09lr;S0j2w0aj6;S1yxb294x;S278o1b7p;S1iav1b4o;S19xk1fnm;L0e8n0b27;L0dyc0b1v;S1gdg1pb7;L1gf21pb4;L1g1v1pj0;L1fu81oj3;L1f791ou0;S1dzo1pop;S1e131hcs;S1yd70zil;L1dzh1q79;B1fbr1fsa;S1gqv1owy;S1ges0l2d;L1gez0l18;L0j2z1ij0;L0ii81i9x;L1egf1d8m;L1cox1ei1;L0lzc07r0;H14r713wk;L1d4f1fnn;L1d8e1flz;L1dv11fi5;L1diu1f1n;L1cvr1f9m;L1czq1f9s;L1chx1fcp;L1df41f8v~^新闸路207;L1d6b1fmm;L1czi1foz;L1cy91ftr;L1dcb1fvx;L1d781g06;L1d1o1fwf;L1d301fxn;L1cuq1fvx;L1cqk1g2d;L1csp1g78;L1d7z1g7r;L1dbf1ge2;L1dde1gg6;L1ddn1gis;L1cge1g1u;L1ce61g3x;L1c871fpw;L1bnl1ffi;L1b811ft5;L1aa11ga9;L1a6r1g4d;L1apq1gal;L1as51gg7;L1bc21gnl;L1cev1gdq;L1c1o1g1p;L1cr91h6j;L1bro1hkt;L1bf41hb2;L1ax31h4a;L1at41gzl;L1bkn1i3d;L1qbj0w82;L0r0m0710;H1hvm140v;B1hrx13wf;L1cnz1jl4;S1oqo10kd;S0qgi07km;S1kvb1cve;S19mb10fz;S13v40yky;L14420z55~三湘商业广场店^横港路18弄20;B13zk0z73~嘉宏大橘印象荟店^泗泾镇泗宝路45;S13zd0z7j~松江泗泾嘉宏大橘店^泗宝路41;S13lz10c9~松江泗泾古镇店^泗泾镇开江中路406;C144g0z84~泗泾店^横港公路37-45;L13u00yif~泗泾金地方邻店^泗宝路339;L13360wvr~佘山宝乐汇店^佘月路27;B143x0z6u~三湘商业广场店^泗泾镇横港路18弄85;H141v0z6e~三湘商业广场店^泗泾镇横港路18弄123;L13ro0xxu~城置路店^;S14sd0wmi~青浦山姆会员店^赵巷镇业锦路483弄1;C13oo1089~江川北路店^泗泾镇江川北路123;L1znv27he;L1h5p0vsl;H1goi0vfv;C1gkq0vcr;S1gn80vdb;L1gr11i91;H1gqq1ial;L1h541hup;B1h3u1h1v;S17hz19w7;B17oo19u7;S17no19ur;L17ob19ue;S0gws05uz;L1ekn1gzm;L17xh1kaz;H0hjd09mi;L0tk106vg;S0itf0d66;B0itg0d4e;S1lsi1ndj;S1pzf0y92;B1pzi0y9i;S0was0ww8;L0iae0ayl;S0i980asv;S1omb0yua;L16j01mo2~^康士路;L18kn07fb;S0gd50dnz;S0k1v09wq;L1iyo1945;S1boa1e9e;L1b091ghy;S1b0j1gg5;L1bai1gna;S1b9r1glz;L1bez1gej;L19ur1d58;S1fr614y9;S1grg1637;H18bu07l8;L18cd07l6;L18ij081l;S0hu408r7;S18l51bb3;L18o81b9y~枫林科创园店^;L1bft1bek;S0n330snb;S0ie413cy;L1cqh1ecv;L1cqh1eka;L1a9419ud;S1akf19yb;L0fry09jj;L0ftq09fd;H0fsf09g0;B0fth09ji;L0ftx09jg;S0nv32624;L0nuq260q;S1d6j1fwt;S198o12cu;S0mp70rvq;H15u61u7f;L0x241cij;S1gjp0u5b;S1lme1cic;S16zy0woz;S1ho21crb;B1qrd075h;S1qrp0739";
+const CBR={
+ S:{ko:"스타벅스",cn:"星巴克",col:"#00704A",kw:"상하이 스타벅스",g:["상하이는 세계에서 스타벅스 매장이 가장 많은 도시로 알려짐","난징시루 흥업태고회(兴业太古汇)의 '스타벅스 리저브 로스터리'는 세계 최대급 매장 → 커피 공장처럼 볼거리 많음","중국 한정 굿즈(텀블러·컵)가 선물로 인기"]},
+ L:{ko:"루이싱 커피",cn:"瑞幸咖啡",col:"#1F3C88",kw:"상하이 루이싱커피",g:["瑞幸(루이싱): 2017년 창업한 중국 커피 체인. 중국 내 매장 수로 스타벅스를 넘어섬","앱·위챗·알리페이 미니프로그램으로 주문 후 픽업하는 방식, 쿠폰 쓰면 한 잔 ¥10 안팎","대표 메뉴: 코코넛 라떼(生椰拿铁)"]},
+ H:{ko:"헤이티",cn:"喜茶",col:"#222222",kw:"상하이 헤이티",g:["喜茶(헤이티): 2012년 광둥 장먼에서 시작한 차 음료 브랜드","과일차 위에 치즈폼을 올린 '치즈티'의 원조로 유명","'Go' 표시 매장은 앱 주문 픽업 전용 소형 매장"]},
+ C:{ko:"차백도",cn:"茶百道",col:"#D7262B",kw:"상하이 차백도",g:["茶百道(차백도, ChaPanda): 2008년 쓰촨 청두에서 시작한 밀크티 체인","판다 로고. 과일차·밀크티 종류가 많고 가격이 저렴한 편"]},
+ B:{ko:"차지",cn:"霸王茶姬",col:"#8A5A2B",kw:"상하이 차지 밀크티",g:["霸王茶姬(차지, CHAGEE): 2017년 윈난 쿤밍에서 시작한 차 브랜드","찻잎을 우려 우유를 더한 '원엽선나이차(原叶鲜奶茶)'가 주력","대표 메뉴: 백아절현(伯牙绝弦, 재스민 우유차)"]}
+};
+const CAFES=CAFE_RAW.split(";").map((r,i)=>{const [h,rest]=r.split("~");const [br,ad]=(rest||"^").split("^");
+  return {i,b:h[0],lat:parseInt(h.slice(1,5),36)/1e5+30.6,lng:parseInt(h.slice(5,9),36)/1e5+120.8,br:br||"",ad:ad||""}});
+const CAFE_TERMS=/스타벅스|星巴克|starbucks|루이싱|瑞幸|luckin|헤이티|喜茶|heytea|차백도|차판다|茶百道|chapanda|차지|霸王|茶姬|chagee|카페|커피|cafe|coffee|밀크티|咖啡/i;
+let CLAYER=null,CMK=[],cafeShown=[];
+function cafeQ(){const q=$("#q").value.trim().toLowerCase();return q}
+function cafeOn(){return fCat==="cafe"||(cafeQ()&&CAFE_TERMS.test(cafeQ()))}
+function cafeFilter(){
+  const q=cafeQ();
+  return CAFES.filter(c=>{
+    if(fCat==="cafe"&&fSub!=="all"&&fSub!==c.b)return false;
+    if(fCat!=="cafe"&&q){const B=CBR[c.b];const hay=(B.ko+B.cn+c.br+c.ad+({S:"starbucks",L:"luckin",H:"heytea",C:"chapanda 차판다",B:"chagee"})[c.b]).toLowerCase();
+      const qq=q.replace(/카페|커피|cafe|coffee|밀크티|咖啡/g,"").trim();if(qq&&!hay.includes(qq))return false}
+    return true});
+}
+function cafePopup(c){
+  const B=CBR[c.b];const nm=B.cn+(c.br?"("+c.br+")":"");const p={lat:c.lat,lng:c.lng,cn:nm};
+  return `<b class="pk">${esc(B.ko)}${c.br?` <small style="font-weight:600;color:#6b7280">${esc(c.br)}</small>`:""}</b>
+  <div class="pcn cn">${esc(nm)}</div>
+  <div class="pnt">☕ 카페 · ${esc(B.ko)} 매장</div>
+  ${c.ad?`<div class="pad cn">${esc(c.ad)}</div>`:""}
+  <div class="pb">
+    <a class="btn pri" href="${amapPlace(p)}" target="_blank" rel="noopener">고덕지도 (이 위치)</a>
+    <button class="btn red" data-cdrv="${c.i}">기사에게 보여주기</button>
+    <button class="btn" data-copy="${esc(nm)}">이름 복사</button>
+    <a class="btn" href="${amapSearch(B.cn,p)}" target="_blank" rel="noopener">근처 ${esc(B.ko)} 더 찾기</a>
+    <a class="btn nv" href="https://search.naver.com/search.naver?ssc=tab.blog.all&query=${encodeURIComponent(B.kw)}" target="_blank" rel="noopener">📷 블로그 후기</a>
+    <a class="btn nv" href="https://search.naver.com/search.naver?where=image&query=${encodeURIComponent(B.kw)}" target="_blank" rel="noopener">🖼 사진 보기</a>
+  </div>
+  <details class="gd" open><summary>📖 가이드</summary><ul>${B.g.map(x=>`<li>${esc(x)}</li>`).join("")}<li>주문 팁: 대부분 알리페이·위챗 미니프로그램 주문 가능, 매장 QR 스캔 후 주문</li></ul></details>`;
+}
+let cafeSig="";
+function syncCafes(){
+  if(!CLAYER)return;
+  const on=cafeOn();cafeShown=on?cafeFilter():[];
+  const sig=on+"|"+fCat+"|"+fSub+"|"+cafeQ()+"|"+BASE;
+  if(sig===cafeSig){if(on&&!MAP.hasLayer(CLAYER))CLAYER.addTo(MAP);return}
+  cafeSig=sig;
+  CLAYER.clearLayers();
+  cafeShown.forEach(c=>CLAYER.addLayer(CMK[c.i]));
+  if(on&&!MAP.hasLayer(CLAYER))CLAYER.addTo(MAP);
+  if(!on&&MAP.hasLayer(CLAYER))CLAYER.remove();
+}
+function cafeListHtml(){
+  if(!cafeOn())return "";
+  const ce=MAP.getCenter();const cc=BASE==="amap"?gcj2wgs(ce.lat,ce.lng):[ce.lat,ce.lng];
+  const d=(c)=>{const dx=(c.lng-cc[1])*Math.cos(c.lat*Math.PI/180)*111320,dy=(c.lat-cc[0])*110540;return Math.sqrt(dx*dx+dy*dy)};
+  const arr=cafeShown.map(c=>[c,d(c)]).sort((a,b)=>a[1]-b[1]).slice(0,40);
+  const cnt={};cafeShown.forEach(c=>cnt[c.b]=(cnt[c.b]||0)+1);
+  let h=`<li class="grp">☕ 카페 체인 ${cafeShown.length}곳 · 지도 중심에서 가까운 순 <span>${Object.entries(cnt).map(([k,v])=>CBR[k].ko+" "+v).join(" · ")}</span></li>`;
+  h+=arr.map(([c,dist])=>{const B=CBR[c.b];return `<li class="it">
+    <span class="md" style="background:${B.col};border-color:${B.col}"></span>
+    <button class="nm" data-cfly="${c.i}"><b>${esc(B.ko)}${c.br?" · "+esc(c.br):""}</b><span class="nt">${dist<1000?Math.round(dist)+"m":(dist/1000).toFixed(1)+"km"} · ${c.ad?esc(c.ad):"주소 정보 없음"}</span><span class="cn">${esc(B.cn)}</span></button>
+    <span class="tg"><em class="ct">☕</em></span>
+    <span class="gos"><button class="go" data-cfly="${c.i}" aria-label="지도에서 보기">⌖</button></span></li>`}).join("");
+  h+=`<li class="legend">카페 체인은 OpenStreetMap 등록 매장만 표시 (실제 매장은 훨씬 많음) → 매장 창의 '근처 ○○ 더 찾기'로 고덕지도에서 전체 확인<br>지도를 움직이면 가까운 순 목록이 바뀜</li>`;
+  return h;
+}
+function gcj2wgs(lat,lng){let w=[lat,lng];for(let k=0;k<6;k++){const g=wgs2gcj(w[0],w[1]);w=[w[0]-(g[0]-lat),w[1]-(g[1]-lng)]}return w}
+function flyCafe(i){const c=CAFES[i];const m=CMK[i];if(!CLAYER.hasLayer(m))CLAYER.addLayer(m);if(!MAP.hasLayer(CLAYER))CLAYER.addTo(MAP);
+  if(innerWidth<900){$("#panel").classList.remove("open");$("#tog").textContent="목록 ▲"}
+  MAP.flyTo(ll(c),17,{duration:.6});setTimeout(()=>m.openPopup(),680)}
+function initCafes(){
+  const rend=L.canvas({padding:.5});CLAYER=L.layerGroup();
+  CMK=CAFES.map(c=>{const B=CBR[c.b];const m=L.circleMarker(ll(c),{renderer:rend,radius:7,color:"#fff",weight:2,fillColor:B.col,fillOpacity:1});
+    m.bindTooltip(B.ko+(c.br?" "+c.br:""),{direction:"top",offset:[0,-6]});
+    m.bindPopup(()=>cafePopup(c),{maxWidth:290,maxHeight:Math.round(innerHeight*0.58),autoPanPaddingTopLeft:[10,215],autoPanPaddingBottomRight:[60,120]});return m});
+  let tmo;MAP.on("moveend",()=>{if(!cafeOn())return;clearTimeout(tmo);tmo=setTimeout(renderList,250)});
 }
 
 /* ========== 가로 스크롤 줄 ========== */
@@ -1014,9 +1093,10 @@ function updRows(){document.querySelectorAll(".rw").forEach(w=>w._upd&&w._upd())
 /* ========== 목록 ========== */
 function renderList(){
   const v=visible();
+  if(CLAYER){cafeShown=cafeOn()?cafeFilter():[]}
   const qv=$("#q").value.trim().toLowerCase();
   const qb=qv.length>=2?Object.keys(BR).find(k=>BR[k].ko.toLowerCase().includes(qv)||BR[k].cn.includes(qv)||qv.includes(BR[k].ko.split(" ")[0].toLowerCase())):null;
-  $("#cnt").textContent=`장소 ${v.length}곳`+(fDay!=="all"?` · ${$(`[data-day="${fDay}"]`)?.textContent||""}`:"")+(fCat!=="all"?` · ${CAT_NM[fCat].replace(/^\S+ /,"")}`:"")+(fSub!=="all"&&SUB_NM[fCat]?` · ${SUB_NM[fCat][fSub]}`:"");
+  $("#cnt").textContent=`장소 ${v.length+(cafeOn()?cafeShown.length:0)}곳`+(fDay!=="all"?` · ${$(`[data-day="${fDay}"]`)?.textContent||""}`:"")+(fCat!=="all"?` · ${CAT_NM[fCat].replace(/^\S+ /,"")}`:"")+(fSub!=="all"&&SUB_NM[fCat]?` · ${SUB_NM[fCat][fSub]}`:"");
   const groups=[];
   const plan=v.filter(p=>!p.branch),br=v.filter(p=>p.branch);
   if(plan.length)groups.push(["주요 장소",plan]);
@@ -1031,8 +1111,10 @@ function renderList(){
       <span class="tg">${p.days.map(d=>`<em style="color:${DAYC[d][1]}">${DAYC[d][0]}</em>`).join("")}<em class="ct">${CAT_NM[p.cat].split(" ")[0]}</em>${p.ap?`<em class="ap">근사</em>`:""}</span>
       <span class="gos"><a class="pho" href="${naverBlog(p)}" target="_blank" rel="noopener" aria-label="네이버 후기 사진">📷</a><button class="go" data-fly="${p.id}" aria-label="지도에서 보기">⌖</button></span></li>`).join("");
   });
-  if(!v.length)h=`<li class="empty">검색 결과 없음<br><br>${$("#q").value.trim()?`<a class="btn pri" href="${amapSearch($("#q").value.trim())}" target="_blank" rel="noopener">고덕지도에서 '${esc($("#q").value.trim())}' 검색</a>`:""}</li>`;
+  if(!v.length&&!(cafeOn()&&cafeShown.length))h=`<li class="empty">검색 결과 없음<br><br>${$("#q").value.trim()?`<a class="btn pri" href="${amapSearch($("#q").value.trim())}" target="_blank" rel="noopener">고덕지도에서 '${esc($("#q").value.trim())}' 검색</a>`:""}</li>`;
   h+=`<li class="legend">● 색 = 일정 날짜 · ○ = 일정 밖 같은 브랜드 지점<br><b>근사</b> = OpenStreetMap에 없어 도로 기준 대략 위치<br>지점은 OpenStreetMap 등록분만 표시 → 브랜드 이름(예: 따룬파)으로 검색하면 '고덕에서 전체 지점' 버튼이 나옴</li>`;
+  syncCafes();
+  if(cafeOn()){const ch=cafeListHtml();h=ch+(v.length?h:"");}
   $("#list").innerHTML=h;
   // 마커 동기화
   const ids=new Set(v.map(p=>p.id));
@@ -1123,6 +1205,7 @@ function marker(p){
   return m;
 }
 function fit(first){
+  if(!first&&fCat==="cafe"){if(MAP.getZoom()<14)MAP.setView(MAP.getZoom()<12?ll({lat:31.2305,lng:121.4737}):MAP.getCenter(),14.5);return}
   const v=visible();if(!v.length)return;
   let pts=v;
   if(first)pts=v.filter(p=>!p.branch&&p.lng>121.38&&p.lng<121.52);
@@ -1166,7 +1249,7 @@ function renderMemo(){
   PTS.forEach(p=>MK[p.id]=marker(p));
   const zc=()=>{const z=MAP.getZoom();$("#map").classList.toggle("z-lo",z<11.5);$("#map").classList.toggle("z-mid",z>=11.5&&z<14)};
   MAP.on("zoomend",zc);
-  renderChips();setupRows();renderList();zc();renderMemo();
+  initCafes();renderChips();setupRows();renderList();zc();renderMemo();
   $("#memoForm").addEventListener("submit",e=>{e.preventDefault();const v=$("#memoIn").value.trim();if(!v)return;MEMO.mine.push({id:"u"+Date.now(),t:v});$("#memoIn").value="";saveMemo();renderMemo()});
   setTimeout(()=>{MAP.invalidateSize();fit(true)},50);
 
@@ -1183,6 +1266,8 @@ function renderMemo(){
     const sb=t.closest("[data-sub]");if(sb){fSub=sb.dataset.sub;renderChips();updRows();renderList();fit();return}
     const cg=t.closest("[data-cat]");if(cg){fCat=cg.dataset.cat;fSub="all";fDay="all";renderChips();updRows();renderList();fit();return}
     const c=t.closest("[data-copy]");if(c){e.preventDefault();e.stopPropagation();copy(c.dataset.copy);return}
+    const cf=t.closest("[data-cfly]");if(cf){flyCafe(+cf.dataset.cfly);return}
+    const cdv=t.closest("[data-cdrv]");if(cdv){const c=CAFES[+cdv.dataset.cdrv],B=CBR[c.b];$("#drv").innerHTML=`<div class="l">师傅，请带我们去这里 · 여기로 가주세요</div><div class="n cn">${esc(B.cn+(c.br?"("+c.br+")":""))}</div><div class="a cn">${esc(c.ad||"")}</div><button data-drvx>닫기</button>`;$("#drv").classList.add("on");return}
     const f=t.closest("[data-fly]");if(f){fly(f.dataset.fly);return}
     const ab=t.closest("[data-amapbr]");if(ab){const c0=MAP.getCenter();window.open(amapSearch(BR[ab.dataset.amapbr].cn,BASE==="amap"?null:{lat:c0.lat,lng:c0.lng}),"_blank");return}
     if(t.closest("#memoBtn")){renderMemo();$("#memo").classList.toggle("on");return}
@@ -1204,7 +1289,7 @@ function renderMemo(){
     const c=MAP.getCenter(),z=MAP.getZoom(),was=BASE==="amap";
     MAP.removeLayer(LAY[BASE]);BASE=was?"osm":"amap";LAY[BASE].addTo(MAP);
     let nc;if(was){const g=wgs2gcj(c.lat,c.lng);nc=[2*c.lat-g[0],2*c.lng-g[1]]}else nc=wgs2gcj(c.lat,c.lng);
-    MAP.setView(nc,z,{animate:false});PTS.forEach(p=>MK[p.id].setLatLng(ll(p)));
+    MAP.setView(nc,z,{animate:false});PTS.forEach(p=>MK[p.id].setLatLng(ll(p)));CAFES.forEach(c=>CMK[c.i].setLatLng(ll(c)));
     toast(BASE==="amap"?"고덕지도 (중국어 · 중국 내 빠름)":"OpenStreetMap");
   };
   $("#fit").onclick=()=>fit();
