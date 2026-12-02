@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<title>상하이 읽을거리 · 4인의 크리스마스 상하이</title>
+<style>
+:root{--ink:#17181c;--mut:#6b6f78;--bg:#f6f3ee;--card:#fff;--line:#e7e1d7;--safe-t:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;word-break:keep-all}
+a{color:inherit}
+.cover{position:relative;min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#111 center/cover no-repeat;padding:calc(24px + var(--safe-t)) 22px 34px}
+.cover:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.1) 40%,rgba(0,0,0,.82) 100%)}
+.cover>*{position:relative}
+.cover .mast{position:absolute;top:calc(18px + var(--safe-t));left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.18em;font-weight:700;opacity:.92}
+.cover .mast a{letter-spacing:0;text-decoration:none;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);padding:6px 12px;border-radius:99px;font-size:13px}
+.cover .iss{font-size:12px;letter-spacing:.25em;font-weight:700;opacity:.85}
+.cover h1{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:44px;line-height:1.12;margin:10px 0 14px;font-weight:800;letter-spacing:-.02em}
+.cover h1 small{display:block;font-size:17px;font-weight:600;letter-spacing:.02em;margin-top:10px;opacity:.9;font-family:inherit}
+.cover p{margin:0;font-size:15px;opacity:.92;max-width:520px}
+.cover .cr{font-size:10px;opacity:.6;margin-top:18px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,243,238,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:var(--safe-t)}
+.nav .row{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}.nav .row::-webkit-scrollbar{display:none}
+.nav a{flex:none;text-decoration:none;font-size:14px;font-weight:700;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.nav a.on{background:var(--c);border-color:var(--c);color:#fff}
+.nav a.map{background:#17181c;color:#fff;border-color:#17181c}
+.wrap{max-width:720px;margin:0 auto}
+.intro{padding:30px 22px 8px}
+.intro h2{font-family:"Noto Serif KR",serif;font-size:24px;margin:0 0 8px}
+.intro p{color:#3d4048;margin:0 0 6px}
+.tocday{padding:14px 16px 4px}
+.tocday h3{margin:6px 6px 10px;font-size:15px;color:var(--c);display:flex;align-items:center;gap:8px}
+.tocday h3:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tocday h3 small{color:var(--mut);font-weight:600}
+.tocg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tocg a{text-decoration:none;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.tocg img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;display:block}
+.tocg span{padding:8px 10px 10px;font-size:13.5px;font-weight:700;line-height:1.38}
+.tocg em{display:block;font-style:normal;font-size:11px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.dayhd{margin:40px 0 0;padding:26px 22px 10px;display:flex;align-items:baseline;gap:10px;border-top:6px solid var(--c);background:#fff}
+.dayhd span{font-family:"Noto Serif KR",serif;font-size:30px;font-weight:800;color:var(--c)}
+.dayhd small{font-size:14px;color:var(--mut);font-weight:700}
+article{background:var(--card);margin:0 0 14px;scroll-margin-top:60px}
+article .in{padding:20px 22px 28px}
+figure{margin:20px -22px;}
+figure .ph{background:#e9e4dc;overflow:hidden;aspect-ratio:4/3}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+figure.hero{margin:0}
+
+figure.err .ph{background:#e9e4dc url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2740%27 height=%2740%27%3E%3Ctext x=%2750%25%27 y=%2755%25%27 font-size=%2722%27 text-anchor=%27middle%27%3E%F0%9F%93%B7%3C/text%3E%3C/svg%3E") center no-repeat}figure.err img{opacity:0}
+figcaption{font-size:13px;color:#4a4d55;padding:8px 22px 0;line-height:1.5}
+figcaption .cr{display:block;font-size:10.5px;color:#9a9ea6;margin-top:2px}
+.kick{font-size:12px;font-weight:800;color:var(--c);letter-spacing:.06em;margin-top:6px}
+h2{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:27px;line-height:1.3;margin:6px 0 12px;letter-spacing:-.02em}
+.lead{font-size:17px;color:#2b2e34;font-weight:600;line-height:1.7;margin:0 0 18px;padding-left:12px;border-left:3px solid var(--c)}
+article p{margin:0 0 14px;font-size:16px;color:#2a2c31}
+p.dc:first-letter{float:left;font-family:"Noto Serif KR",serif;font-size:50px;line-height:.9;padding:6px 8px 0 0;color:var(--c);font-weight:800}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:20px -22px}
+.gal figure{margin:0}
+.gal figure .ph{aspect-ratio:1/1}
+.gal figcaption{padding:6px 10px 8px;font-size:12px}
+.gal figure:nth-child(odd):last-child{grid-column:1/-1}
+.gal figure:nth-child(odd):last-child .ph{aspect-ratio:16/9}
+.tip{background:#faf7f1;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:20px 0 0}
+.tip b{font-size:13px;color:var(--c);letter-spacing:.04em}
+.tip ul{margin:6px 0 0;padding-left:18px}.tip li{font-size:14.5px;margin:3px 0;line-height:1.55}
+.aact{display:flex;gap:8px;margin-top:16px}
+.aact a{flex:1;text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:11px 0;border-radius:12px;background:#f1ede6}
+.aact a.tomap{background:var(--c);color:#fff}
+footer{padding:30px 22px 60px;color:var(--mut);font-size:12px;line-height:1.6}
+@media(min-width:760px){.cover h1{font-size:60px}article{border-radius:18px;overflow:hidden;margin:0 0 20px}figure{margin:22px -22px}.tocg{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header class="cover" id="top" style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/A_night_at_the_Bund_in_Shanghai.jpg/960px-A_night_at_the_Bund_in_Shanghai.jpg')">
+  <div class="mast"><span>SHANGHAI · 上海</span><a href="./">🗺 지도로</a></div>
+  <div class="iss">TRAVEL READER · 2026 WINTER</div>
+  <h1>강 하나,<br>두 개의 상하이<small>먹고, 걷고, 알고 가는 3박 4일 읽을거리</small></h1>
+  <p>우리가 먹을 음식과 들를 장소의 이야기를 일정 순서대로 모았습니다. 지도의 장소 창에서 ‘📖 읽을거리’를 누르면 해당 글로 바로 옵니다.</p>
+  <div class="cr">표지 📷 David Zhang · CC BY-SA 2.0 · Wikimedia Commons</div>
+</header>
+<nav class="nav"><div class="row"><a class="map" href="./">🗺 지도</a><a href="#d25" data-d="25" style="--c:#e0533d">1일차</a><a href="#d26" data-d="26" style="--c:#2f6fdb">2일차</a><a href="#d27" data-d="27" style="--c:#15916b">3일차</a><a href="#dfood" data-d="food" style="--c:#a05a1c">아침 사전</a></div></nav>
+<main class="wrap">
+  <section class="intro"><h2>목차</h2><p>12월 25일부터 27일까지, 일정에 나오는 순서 그대로입니다.</p></section>
+  <div class="tocday" style="--c:#e0533d"><h3>1일차 <small>12.25 금</small></h3><div class="tocg"><a href="#breakfast1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Jianbing_on_plate.jpg/960px-Jianbing_on_plate.jpg" alt=""><span><em>1일차 · 아침</em>철판 위의 아침, 지엔빙과 지단빙</span></a><a href="#water"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/1_zhujiajiao_ancient_water_town_2023.jpg/960px-1_zhujiajiao_ancient_water_town_2023.jpg" alt=""><span><em>1일차 · 근교</em>물 위에 지은 마을, 주가각</span></a><a href="#zongzi"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Two_Zongzi_styles.jpg/960px-Two_Zongzi_styles.jpg" alt=""><span><em>1일차 · 주가각 점심</em>대나무 잎에 싼 2천 년의 이야기, 쭝쯔</span></a><a href="#bund"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/A_night_at_the_Bund_in_Shanghai.jpg/960px-A_night_at_the_Bund_in_Shanghai.jpg" alt=""><span><em>1일차 · 저녁</em>와이탄, 백 년 전 금융가의 얼굴</span></a><a href="#cruise"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/23/Huangpu_River_Boat_%2838852714630%29.jpg" alt=""><span><em>1일차 · 야경</em>강 위에서 보는 두 개의 상하이, 황푸강 유람선</span></a><a href="#nbv"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Waibaidu_Bridge_Shanghai.jpg/960px-Waibaidu_Bridge_Shanghai.jpg" alt=""><span><em>1일차 · 야경</em>북와이탄, ‘세기동광’의 한 장면</span></a><a href="#hemab"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/20211112_Fresh_Hema_Supermarket_at_360_Plaza.jpg/960px-20211112_Fresh_Hema_Supermarket_at_360_Plaza.jpg" alt=""><span><em>1일차 · 장보기</em>앱으로 장 보는 마트, 허마셴성</span></a></div></div><div class="tocday" style="--c:#2f6fdb"><h3>2일차 <small>12.26 토</small></h3><div class="tocg"><a href="#jjtb"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Xiaolongbao-breakfast.jpg/960px-Xiaolongbao-breakfast.jpg" alt=""><span><em>2일차 · 아침</em>숟가락 위의 육즙, 탕바오</span></a><a href="#tian"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tianzifangbyday.jpg/960px-Tianzifangbyday.jpg" alt=""><span><em>2일차 · 오전</em>골목이 갤러리가 되다, 티엔즈팡</span></a><a href="#holi1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Classic_roll_cake_-_Ikigai_Coffee_2024-09-21.jpg/960px-Classic_roll_cake_-_Ikigai_Coffee_2024-09-21.jpg" alt=""><span><em>2일차 · 디저트</em>돌돌 만 크림, 수건케이크</span></a><a href="#dim"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Three_dim_sum_in_steamer_basket.jpg/960px-Three_dim_sum_in_steamer_basket.jpg" alt=""><span><em>2일차 · 점심</em>차 한 주전자에 딤섬 두 개, 광둥식 얌차</span></a><a href="#korea"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Entrance_of_Provisional_Government_of_ROK_in_Shanghai.JPG/960px-Entrance_of_Provisional_Government_of_ROK_in_Shanghai.JPG" alt=""><span><em>2일차 · 역사</em>골목 안의 대한민국, 임시정부 청사</span></a><a href="#xin"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/%E7%9F%B3%E5%BA%AB%E9%96%80%E5%BB%BA%E7%AF%89_Shikumen_Architecture_%286033631401%29.jpg/960px-%E7%9F%B3%E5%BA%AB%E9%96%80%E5%BB%BA%E7%AF%89_Shikumen_Architecture_%286033631401%29.jpg" alt=""><span><em>2일차 · 오후</em>석고문 골목의 변신, 신천지</span></a><a href="#ahmx"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg/960px-Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg" alt=""><span><em>2일차 · 간식</em>줄 서는 밀크티, 아마수작</span></a><a href="#njroad"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/2014.11.15.181427_Nanjing_Road_Pedestrian_Zone_Shanghai.jpg/960px-2014.11.15.181427_Nanjing_Road_Pedestrian_Zone_Shanghai.jpg" alt=""><span><em>2일차 · 쇼핑</em>중국 상업 1번지, 난징동루</span></a><a href="#lamb"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Jumbo_kebab_at_Xinjiang_Restaurant_%2820141121184744%29.JPG/960px-Jumbo_kebab_at_Xinjiang_Restaurant_%2820141121184744%29.JPG" alt=""><span><em>2일차 · 저녁</em>불 위에서 저절로 돌아가는 양꼬치</span></a><a href="#yu"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Yuyuan_Garden_3.jpg/960px-Yuyuan_Garden_3.jpg" alt=""><span><em>2일차 · 야경</em>명나라 정원과 아홉 번 꺾인 다리, 예원</span></a><a href="#rt2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/RT-Mart_croissants.jpg/960px-RT-Mart_croissants.jpg" alt=""><span><em>2일차 · 장보기</em>한국인이 찾아낸 동네 마트, 따룬파 핑싱관점</span></a><a href="#tyx2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Foot_Massage_at_Tara_Spa_%285918684646%29.jpg/960px-Foot_Massage_at_Tara_Spa_%285918684646%29.jpg" alt=""><span><em>2일차 · 마무리</em>하루를 풀어 주는 발마사지</span></a></div></div><div class="tocday" style="--c:#15916b"><h3>3일차 <small>12.27 일</small></h3><div class="tocg"><a href="#bao"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Shengjian_mantou.jpg/960px-Shengjian_mantou.jpg" alt=""><span><em>3일차 · 아침</em>바닥은 바삭, 속은 촉촉한 생전</span></a><a href="#wu"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Wukang_Mansion_02%2C_Shanghai%2C_May_2016.JPG/960px-Wukang_Mansion_02%2C_Shanghai%2C_May_2016.JPG" alt=""><span><em>3일차 · 오전</em>배 모양의 아파트, 우캉맨션과 플라타너스 길</span></a><a href="#grand"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Dongpo_pork_%28a_Hangzhou_dish%29.jpg/960px-Dongpo_pork_%28a_Hangzhou_dish%29.jpg" alt=""><span><em>3일차 · 점심</em>외할머니 집 밥, 와이포지아</span></a><a href="#hdl2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Haidilao_Hot_Pot_at_GR_Shopping_Mall_%2820200829181143%29.jpg/960px-Haidilao_Hot_Pot_at_GR_Shopping_Mall_%2820200829181143%29.jpg" alt=""><span><em>3일차 · 저녁</em>서비스로 유명해진 훠궈, 하이디라오</span></a><a href="#pearl"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Oriental_Pearl_Tower_in_Shanghai.jpg/960px-Oriental_Pearl_Tower_in_Shanghai.jpg" alt=""><span><em>3일차 · 선택 일정</em>30년 만에 솟아오른 스카이라인, 루자쭈이</span></a></div></div><div class="tocday" style="--c:#a05a1c"><h3>아침 사전 <small>부록</small></h3><div class="tocg"><a href="#foods"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Doujiang_and_youtiao_Taipei.jpg/960px-Doujiang_and_youtiao_Taipei.jpg" alt=""><span><em>부록</em>상하이 아침 사전</span></a></div></div>
+  <div class="dayhd" id="d25" style="--c:#e0533d"><span>1일차</span><small>12.25 금</small></div>
+<article id="breakfast1" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Jianbing_on_plate.jpg/960px-Jianbing_on_plate.jpg" alt="지엔빙: 얇게 부친 잡곡 반죽에 계란·튀김과자·소스를 넣고 접는다" onerror="this.closest('figure').classList.add('err')"></div><figcaption>지엔빙: 얇게 부친 잡곡 반죽에 계란·튀김과자·소스를 넣고 접는다<span class="cr">📷 Alwaleed Khaled · CC BY 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 아침</div>
+    <h2>철판 위의 아침, 지엔빙과 지단빙</h2>
+    <p class="lead">상하이 사람의 하루는 노점 철판에서 시작된다. 반죽 한 국자, 계란 하나, 바삭한 튀김 한 장이면 아침이 끝난다.</p>
+    <p class="dc">지엔빙(煎饼)은 산둥에서 시작된 북방식 크레페다. 녹두·조 같은 잡곡 반죽을 둥근 철판에 얇게 펴고, 계란을 깨서 고루 바른 뒤 바삭한 튀김과자(薄脆·궈비얼)를 올려 접는다. 달콤 짭조름한 춘장 소스와 매콤한 라조장을 바르고 파·고수를 뿌리는 게 기본이다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Jianbing.jpg/960px-Jianbing.jpg" alt="철판에서 바로 접어 주는 지엔빙" onerror="this.closest('figure').classList.add('err')"></div><figcaption>철판에서 바로 접어 주는 지엔빙<span class="cr">📷 Jmps2016 · CC BY-SA 4.0</span></figcaption></figure><p>지단빙(鸡蛋饼)은 밀가루 반죽을 부쳐 계란을 입힌 부드러운 전병이다. 상하이식은 쫄깃하고 촉촉한 편이고, 유탸오나 소시지·상추를 넣어 돌돌 말아 준다. 오늘 아침 두 집은 이 두 가지를 각각 대표하는 곳이다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%E9%9F%AD%E8%8F%9C%E9%B8%A1%E8%9B%8B%E9%A5%BC.jpg/960px-%E9%9F%AD%E8%8F%9C%E9%B8%A1%E8%9B%8B%E9%A5%BC.jpg" alt="부추를 넣은 지단빙" onerror="this.closest('figure').classList.add('err')"></div><figcaption>부추를 넣은 지단빙<span class="cr">📷 Ngguls · CC0</span></figcaption></figure><p>중국은 아침 외식이 일상이라 출근길 노점 앞에 줄이 선다. 이른 시간일수록 재료가 다 있고 줄도 짧다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC_Jidan_Guanbing.png/960px-%E9%B8%A1%E8%9B%8B%E7%81%8C%E9%A5%BC_Jidan_Guanbing.png" alt="반죽 속에 계란을 부어 부풀리는 지단관빙" onerror="this.closest('figure').classList.add('err')"></div><figcaption>반죽 속에 계란을 부어 부풀리는 지단관빙<span class="cr">📷 Suginami · CC0</span></figcaption></figure>
+    <aside class="tip"><b>현장 포인트</b><ul><li>주문 예: “一个煎饼, 加一个蛋, 不要香菜” (지엔빙 하나, 계란 추가, 고수 빼고)</li><li>4명이면 두 집에서 하나씩 나눠 먹기</li><li>노점은 현금보다 알리페이·위챗페이가 편함</li></ul></aside>
+    <div class="aact"><a href="./#sdjb" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="water" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/1_zhujiajiao_ancient_water_town_2023.jpg/960px-1_zhujiajiao_ancient_water_town_2023.jpg" alt="운하를 따라 늘어선 주가각의 집들" onerror="this.closest('figure').classList.add('err')"></div><figcaption>운하를 따라 늘어선 주가각의 집들<span class="cr">📷 Chensiyuan · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 근교</div>
+    <h2>물 위에 지은 마을, 주가각</h2>
+    <p class="lead">상하이 시내에서 지하철로 한 시간 반. 운하와 돌다리, 하얀 벽과 검은 기와가 이어지는 ‘상하이의 베니스’.</p>
+    <p class="dc">주가각(朱家角)은 1,700년 가까운 역사를 가진 강남 수향(水鄉) 마을이다. 명나라와 청나라 때 쌀과 옷감을 실어 나르는 배가 드나들며 큰 장터로 번성했고, 그 시절의 상점 거리와 돌다리가 지금까지 남아 있다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Shanghai_Qingpu_-_Zhujiajiao_IMG_8278_Dianpu_River_-_Fangsheng_Bridge.jpg/960px-Shanghai_Qingpu_-_Zhujiajiao_IMG_8278_Dianpu_River_-_Fangsheng_Bridge.jpg" alt="팡성교(放生桥): 상하이에서 가장 큰 다섯 아치 돌다리" onerror="this.closest('figure').classList.add('err')"></div><figcaption>팡성교(放生桥): 상하이에서 가장 큰 다섯 아치 돌다리<span class="cr">📷 Bjoertvedt · CC BY-SA 4.0</span></figcaption></figure><p>마을의 상징인 팡성교(放生桥)는 1571년 명나라 때 세워진 길이 약 70m의 다섯 아치 돌다리로, 상하이 일대에서 가장 큰 돌다리로 꼽힌다. ‘방생(放生)’이라는 이름은 다리 아래에서 물고기를 놓아주던 풍습에서 왔다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Shanghai_Zhujiajiao_Fangsheng_Bridge_02.jpg/960px-Shanghai_Zhujiajiao_Fangsheng_Bridge_02.jpg" alt="다리 위에서 내려다본 운하" onerror="this.closest('figure').classList.add('err')"></div><figcaption>다리 위에서 내려다본 운하<span class="cr">📷 KQuhen · CC BY-SA 4.0</span></figcaption></figure><p>북대가(北大街)는 ‘상하이 명청 제1가’로 불리는 400년 된 옛 거리다. 좁은 돌길 양옆으로 쭝쯔, 짜러우(볏짚으로 묶어 조린 돼지고기) 같은 주가각 먹거리 가게가 줄지어 있다. 점심 무렵부터는 관광객으로 붐비니 오전에 먼저 걷는 게 좋다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Zhujiajiao_boats.jpg/960px-Zhujiajiao_boats.jpg" alt="관광객을 태우는 나룻배" onerror="this.closest('figure').classList.add('err')"></div><figcaption>관광객을 태우는 나룻배<span class="cr">📷 Wikimedia Commons · CC BY-SA 3.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Zhujiajiao_ancient_water_town%2C_Nr._Shanghai%2C_China_-_5.jpg/960px-Zhujiajiao_ancient_water_town%2C_Nr._Shanghai%2C_China_-_5.jpg" alt="강가 찻집과 식당" onerror="this.closest('figure').classList.add('err')"></div><figcaption>강가 찻집과 식당<span class="cr">📷 Lloyd Tudor · CC BY-SA 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Shanghai_Qingpu_-_Zhujiajiao_IMG_8299_North_Street_xueyun_house.jpg/960px-Shanghai_Qingpu_-_Zhujiajiao_IMG_8299_North_Street_xueyun_house.jpg" alt="명·청대 상가 건물이 남은 북대가" onerror="this.closest('figure').classList.add('err')"></div><figcaption>명·청대 상가 건물이 남은 북대가<span class="cr">📷 Bjoertvedt · CC BY-SA 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Zhujiajiao_ancient_water_town%2C_Nr._Shanghai%2C_China_-_3.jpg/960px-Zhujiajiao_ancient_water_town%2C_Nr._Shanghai%2C_China_-_3.jpg" alt="골목 사이로 흐르는 물길" onerror="this.closest('figure').classList.add('err')"></div><figcaption>골목 사이로 흐르는 물길<span class="cr">📷 Lloyd Tudor · CC BY-SA 4.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>팡성교 위에서 운하 사진, 다리 아래에서 다리 전체 사진</li><li>나룻배는 배 한 척 단위 요금이라 4명이 타면 부담이 적음</li><li>짜러우(扎肉)는 이 동네 명물</li></ul></aside>
+    <div class="aact"><a href="./#water" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="zongzi" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Two_Zongzi_styles.jpg/960px-Two_Zongzi_styles.jpg" alt="속 재료에 따라 모양과 크기가 다양한 쭝쯔" onerror="this.closest('figure').classList.add('err')"></div><figcaption>속 재료에 따라 모양과 크기가 다양한 쭝쯔<span class="cr">📷 Dllu · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 주가각 점심</div>
+    <h2>대나무 잎에 싼 2천 년의 이야기, 쭝쯔</h2>
+    <p class="lead">주가각 골목에서 김이 모락모락 나는 세모난 꾸러미. 찹쌀과 고기, 계란 노른자를 대나무 잎으로 꽁꽁 싼 쭝쯔다.</p>
+    <p class="dc">쭝쯔(粽子)는 찹쌀에 고기·팥·대추·계란 노른자 등을 넣고 대나무나 갈대 잎으로 싸서 삶은 음식이다. 단오절에 먹는 음식으로, 기원전 강에 몸을 던진 초나라 시인 굴원을 기리며 물고기가 시신을 해치지 않도록 강에 밥을 던졌다는 전설과 이어져 있다.</p><p>강남 지방 쭝쯔는 간장에 재운 돼지고기를 넣은 짭짤한 ‘육종(肉粽)’이 대표적이다. 주가각 신펑루(新风路)의 판자 할머니 쭝쯔(潘家老阿婆粽子)는 현지인이 줄 서는 집으로, 1년 내내 하루 종일 쭝쯔를 빚어 판다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>추천: 鲜肉粽(고기 쭝쯔), 蛋黄肉粽(노른자+고기)</li><li>끈을 풀고 잎을 벗겨 먹기, 잎은 먹지 않음</li></ul></aside>
+    <div class="aact"><a href="./#water" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="bund" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/A_night_at_the_Bund_in_Shanghai.jpg/960px-A_night_at_the_Bund_in_Shanghai.jpg" alt="밤의 와이탄: 조명이 켜진 근대 건축물들" onerror="this.closest('figure').classList.add('err')"></div><figcaption>밤의 와이탄: 조명이 켜진 근대 건축물들<span class="cr">📷 David Zhang · CC BY-SA 2.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 저녁</div>
+    <h2>와이탄, 백 년 전 금융가의 얼굴</h2>
+    <p class="lead">황푸강 서쪽 1.5km. 1920~30년대 세계 각국의 은행과 상사가 지은 석조 건물이 한 줄로 늘어서 ‘만국 건축 박람회’라 불린다.</p>
+    <p class="dc">1842년 아편전쟁 후 맺은 난징조약으로 상하이는 이듬해인 1843년 문을 연 개항장이 되었다. 강을 따라 영국 조계가 생기고, 무역회사·은행·호텔이 강변에 앞다투어 건물을 올리면서 지금의 와이탄(外滩) 풍경이 만들어졌다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/9/93/Shanghai._The_Bund%2C_circa_1935.jpg" alt="1935년경의 와이탄" onerror="this.closest('figure').classList.add('err')"></div><figcaption>1935년경의 와이탄<span class="cr">📷 Anonymous (c.1935) · Public domain</span></figcaption></figure><p>가장 눈에 띄는 건 둥근 돔을 얹은 옛 HSBC 건물(1923)과 그 옆 시계탑이 있는 세관 건물(1927)이다. 북쪽 끝 초록 피라미드 지붕의 평화반점(옛 사순 하우스, 1929)은 재즈 밴드 공연으로 유명한 호텔로, 상하이가 ‘동양의 파리’로 불리던 시절을 상징한다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/The_Bund_22079-Shanghai_%2832913511622%29.jpg/960px-The_Bund_22079-Shanghai_%2832913511622%29.jpg" alt="와이탄 거리의 석조 건물" onerror="this.closest('figure').classList.add('err')"></div><figcaption>와이탄 거리의 석조 건물<span class="cr">📷 xiquinhosilva · CC BY 2.0</span></figcaption></figure><p>밤이 되면 서쪽의 근대 건축과 강 건너 루자쭈이의 초고층 빌딩이 동시에 불을 밝힌다. 백 년 차이 나는 두 도시를 한 시야에 담을 수 있는 곳이 바로 이 강변이다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/HSBC_building_in_the_Bund%2C_Shanghai.jpg/960px-HSBC_building_in_the_Bund%2C_Shanghai.jpg" alt="옛 HSBC 건물(1923): 돔 지붕이 상징" onerror="this.closest('figure').classList.add('err')"></div><figcaption>옛 HSBC 건물(1923): 돔 지붕이 상징<span class="cr">📷 Simon Wade · CC BY-SA 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Shanghai_Custom_House_%2838756978580%29.jpg/960px-Shanghai_Custom_House_%2838756978580%29.jpg" alt="세관 건물(1927): 시계탑이 지금도 시간을 알린다" onerror="this.closest('figure').classList.add('err')"></div><figcaption>세관 건물(1927): 시계탑이 지금도 시간을 알린다<span class="cr">📷 David Stanley · CC BY 2.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Peace_Hotel_-_Sassoon_House_20251127.jpg/960px-Peace_Hotel_-_Sassoon_House_20251127.jpg" alt="평화반점 북관(옛 사순 하우스, 1929): 초록 피라미드 지붕" onerror="this.closest('figure').classList.add('err')"></div><figcaption>평화반점 북관(옛 사순 하우스, 1929): 초록 피라미드 지붕<span class="cr">📷 Supanut Arunopra · CC BY 4.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>조명은 해 질 무렵 켜지고 보통 22시에 꺼짐</li><li>강변 산책로(防汛墙 위)에서 루자쭈이 방향 사진</li><li>남쪽 끝 십육포 부두까지 걸어서 약 25분</li></ul></aside>
+    <div class="aact"><a href="./#bund" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="cruise" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/2/23/Huangpu_River_Boat_%2838852714630%29.jpg" alt="황푸강을 오가는 유람선" onerror="this.closest('figure').classList.add('err')"></div><figcaption>황푸강을 오가는 유람선<span class="cr">📷 David Stanley · CC BY 2.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 야경</div>
+    <h2>강 위에서 보는 두 개의 상하이, 황푸강 유람선</h2>
+    <p class="lead">와이탄과 루자쭈이 사이를 흐르는 황푸강. 배 위에서는 양쪽 야경을 한 번에, 사람에 치이지 않고 볼 수 있다.</p>
+    <p class="dc">황푸강(黄浦江)은 상하이를 동서로 가르는 길이 약 113km의 강으로, 상하이를 항구 도시로 키운 젖줄이다. 서쪽은 개항기의 와이탄, 동쪽은 1990년대 이후 개발된 금융지구 푸둥(浦东) 루자쭈이가 마주 보고 있다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Shanghai_by_night_%28Bernt_Rostad%29_-_Flickr.jpg/960px-Shanghai_by_night_%28Bernt_Rostad%29_-_Flickr.jpg" alt="강 위에서 본 상하이의 밤" onerror="this.closest('figure').classList.add('err')"></div><figcaption>강 위에서 본 상하이의 밤<span class="cr">📷 Bernt Rostad · CC BY 2.0</span></figcaption></figure><p>십육포(十六铺) 부두는 청나라 때부터 상하이의 대표 부두였던 곳이다. 지금은 유람선 출발지가 되어, 약 45분 동안 와이탄과 루자쭈이 사이를 오가며 양쪽 야경을 보여 준다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg/960px-Shanghai_Lujiazui_night_skyline_2017_-_Flickr.jpg" alt="루자쭈이 야경" onerror="this.closest('figure').classList.add('err')"></div><figcaption>루자쭈이 야경<span class="cr">📷 Larry Qian · CC0</span></figcaption></figure>
+    <aside class="tip"><b>현장 포인트</b><ul><li>야간편은 18시 이후 출발</li><li>배 2층·뒤쪽 갑판이 사진 찍기 좋음</li><li>강바람이 차니 12월엔 목도리 필수</li></ul></aside>
+    <div class="aact"><a href="./#cruise" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="nbv" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Waibaidu_Bridge_Shanghai.jpg/960px-Waibaidu_Bridge_Shanghai.jpg" alt="와이바이두교(외백도교): 1907년 완공된 철교" onerror="this.closest('figure').classList.add('err')"></div><figcaption>와이바이두교(외백도교): 1907년 완공된 철교<span class="cr">📷 kallerna · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 야경</div>
+    <h2>북와이탄, ‘세기동광’의 한 장면</h2>
+    <p class="lead">사람으로 가득한 와이탄을 벗어나 쑤저우강을 건너면, 같은 야경을 훨씬 한적하게 볼 수 있다.</p>
+    <p class="dc">쑤저우강이 황푸강과 만나는 지점에 걸린 와이바이두교(外白渡桥)는 1907년 완공된 중국 최초의 전강식 철교 가운데 하나다. 원래 이 자리에는 통행료를 받던 나무다리가 있었는데, 나중에 무료로 건널 수 있게 되면서 ‘공짜로(白) 건너는 다리’라는 이름이 붙었다는 이야기가 전한다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Waibaidu_Bridge_Sidewalk.jpg/960px-Waibaidu_Bridge_Sidewalk.jpg" alt="철교 보행로" onerror="this.closest('figure').classList.add('err')"></div><figcaption>철교 보행로<span class="cr">📷 Windtrain · CC BY-SA 3.0</span></figcaption></figure><p>다리 북쪽의 상하이맨션(上海大厦, 1934)은 아르데코 양식의 고층 건물로, 당시 상하이에서 손꼽히던 높이의 아파트였다. 자푸루교에 서면 이 철교와 상하이맨션, 강 건너 루자쭈이 고층빌딩이 한 화면에 들어오는데, 이 구도를 ‘세기동광(世纪同框, 한 세기를 한 프레임에)’이라 부른다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/20112-Shanghai%2C_Broadway_Mansions.jpg/960px-20112-Shanghai%2C_Broadway_Mansions.jpg" alt="상하이맨션(1934): 아르데코 양식의 고층 아파트" onerror="this.closest('figure').classList.add('err')"></div><figcaption>상하이맨션(1934): 아르데코 양식의 고층 아파트<span class="cr">📷 xiquinhosilva · CC BY 2.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Pudong_CBD_viewed_from_the_North_Bund_in_Shanghai.jpg/960px-Pudong_CBD_viewed_from_the_North_Bund_in_Shanghai.jpg" alt="북와이탄에서 본 루자쭈이" onerror="this.closest('figure').classList.add('err')"></div><figcaption>북와이탄에서 본 루자쭈이<span class="cr">📷 David Zhang · CC BY-SA 2.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>자푸루교(乍浦路桥) 위에서 와이바이두교 방향으로 찍기</li><li>22시 소등 전에 도착</li><li>근처 바이위란광장 지하에 허마셴성</li></ul></aside>
+    <div class="aact"><a href="./#nbv" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="hemab" data-day="25" style="--c:#e0533d">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/20211112_Fresh_Hema_Supermarket_at_360_Plaza.jpg/960px-20211112_Fresh_Hema_Supermarket_at_360_Plaza.jpg" alt="허마셴성 매장" onerror="this.closest('figure').classList.add('err')"></div><figcaption>허마셴성 매장<span class="cr">📷 Windmemories · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">1일차 · 장보기</div>
+    <h2>앱으로 장 보는 마트, 허마셴성</h2>
+    <p class="lead">수조에서 고른 해산물을 그 자리에서 요리해 주고, 반경 몇 km 안이면 30분 만에 집으로 배달해 주는 마트.</p>
+    <p class="dc">허마셴성(盒马鲜生)은 알리바바가 2016년 상하이에서 처음 문을 연 신선식품 마트다. 매장과 앱이 하나로 연결되어 있어 상품 바코드를 찍으면 정보가 뜨고, 매장 근처라면 주문한 물건을 빠르게 배달해 준다.</p><p>여행자에게는 즉석 해산물, 도시락·간편식, 중국 과자와 음료를 한 번에 볼 수 있는 곳이다. 야식거리를 사서 호텔로 들어가기 좋다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>결제는 알리페이 위주</li><li>즉석 코너의 꼬치·딤섬류가 야식으로 좋음</li></ul></aside>
+    <div class="aact"><a href="./#hemab" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<div class="dayhd" id="d26" style="--c:#2f6fdb"><span>2일차</span><small>12.26 토</small></div>
+<article id="jjtb" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Xiaolongbao-breakfast.jpg/960px-Xiaolongbao-breakfast.jpg" alt="대나무 찜기에 담긴 상하이식 만두" onerror="this.closest('figure').classList.add('err')"></div><figcaption>대나무 찜기에 담긴 상하이식 만두<span class="cr">📷 Darrylsnow · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 아침</div>
+    <h2>숟가락 위의 육즙, 탕바오</h2>
+    <p class="lead">젓가락으로 들면 출렁이는 얇은 피. 한 입에 넣었다가는 입천장을 데는, 국물이 가득한 상하이 만두.</p>
+    <p class="dc">샤오룽바오(小笼包)는 19세기 후반 상하이 근교 난샹(南翔) 마을에서 시작되었다고 전한다. 돼지 껍질을 고아 만든 젤리를 고기소에 섞어 빚으면, 찌는 동안 젤리가 녹아 만두 안에 국물이 생긴다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/d/d2/Xiao_Long_Bao_by_Junhao%21.jpg" alt="얇은 피 안에 육즙이 가득 찬 샤오룽바오" onerror="this.closest('figure').classList.add('err')"></div><figcaption>얇은 피 안에 육즙이 가득 찬 샤오룽바오<span class="cr">📷 Junhao! · CC BY 2.0</span></figcaption></figure><p>탕바오(汤包)는 같은 원리로 국물을 더 넉넉히 넣은 만두다. 자자탕바오(佳家汤包)는 피가 아주 얇고 국물이 진하기로 이름난 집으로, 돼지고기 기본에 게살(蟹粉)·새우를 넣은 메뉴가 있다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>먹는 법: 숟가락에 올림 → 피를 살짝 찢음 → 국물 먼저 → 생강채·식초와 함께</li><li>게살 탕바오(蟹粉汤包)는 한 번쯤 꼭</li></ul></aside>
+    <div class="aact"><a href="./#jjtb" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="tian" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Tianzifangbyday.jpg/960px-Tianzifangbyday.jpg" alt="티엔즈팡 골목 풍경" onerror="this.closest('figure').classList.add('err')"></div><figcaption>티엔즈팡 골목 풍경<span class="cr">📷 Jonipoon · CC BY-SA 3.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 오전</div>
+    <h2>골목이 갤러리가 되다, 티엔즈팡</h2>
+    <p class="lead">1930년대 공장과 석고문 주택이 뒤섞인 좁은 골목에 공방과 카페, 작은 상점이 빼곡히 들어찼다.</p>
+    <p class="dc">티엔즈팡(田子坊)은 타이캉루(泰康路) 일대의 오래된 골목(弄堂)이다. 1990년대 후반 화가 천이페이(陈逸飞) 등 예술가들이 빈 공장 건물에 작업실을 차리면서 예술 골목으로 알려지기 시작했다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Tianzifang_sign.jpg/960px-Tianzifang_sign.jpg" alt="티엔즈팡 입구 표지" onerror="this.closest('figure').classList.add('err')"></div><figcaption>티엔즈팡 입구 표지<span class="cr">📷 Codas · CC BY-SA 4.0</span></figcaption></figure><p>‘티엔즈팡’이라는 이름은 중국 고대의 화가 이름을 빌려 화가 황융위(黄永玉)가 붙였다고 한다. 지금은 사람이 사는 집과 가게가 섞여 있어, 2층 창가에 빨래가 걸린 풍경도 볼 수 있다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>오전 9시 전후는 한산, 가게는 10시쯤부터 문을 엶</li><li>골목이 미로 같으니 입구(泰康路210弄)를 기준으로 기억</li></ul></aside>
+    <div class="aact"><a href="./#tian" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="holi1" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Classic_roll_cake_-_Ikigai_Coffee_2024-09-21.jpg/960px-Classic_roll_cake_-_Ikigai_Coffee_2024-09-21.jpg" alt="크림을 감싸 돌돌 만 롤 케이크(참고 사진)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>크림을 감싸 돌돌 만 롤 케이크(참고 사진)<span class="cr">📷 Andy Li · CC0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 디저트</div>
+    <h2>돌돌 만 크림, 수건케이크</h2>
+    <p class="lead">얇은 크레이프를 수건처럼 접어 크림을 감싼 케이크. 중국 SNS에서 줄 서는 디저트가 된 그 메뉴.</p>
+    <p class="dc">수건케이크(毛巾卷)는 얇게 부친 크레이프 반죽을 수건 접듯 겹겹이 접고 그 안에 생크림을 채운 디저트다. 단면을 자르면 반죽과 크림이 층층이 보이는 게 특징이다.</p><p>홀리랜드(好利来)는 중국 전역에 매장이 있는 대형 베이커리 체인으로, 수건케이크가 대표 인기 메뉴다. 맛은 우유·초콜릿·말차 등이 있다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>냉장 보관 디저트라 바로 먹는 게 좋음</li><li>인기 맛은 오후에 품절될 수 있음</li></ul></aside>
+    <div class="aact"><a href="./#holi1" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="dim" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Three_dim_sum_in_steamer_basket.jpg/960px-Three_dim_sum_in_steamer_basket.jpg" alt="대나무 찜기 속 딤섬" onerror="this.closest('figure').classList.add('err')"></div><figcaption>대나무 찜기 속 딤섬<span class="cr">📷 Mshuang2 · CC0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 점심</div>
+    <h2>차 한 주전자에 딤섬 두 개, 광둥식 얌차</h2>
+    <p class="lead">‘일총양건(一盅两件)’: 차 한 잔에 딤섬 두 접시. 광저우 사람들의 아침·점심 문화가 상하이 한복판에 들어왔다.</p>
+    <p class="dc">딤섬(点心)은 ‘마음에 점을 찍듯 가볍게 먹는 음식’이라는 뜻으로, 광둥 지방의 얌차(饮茶) 문화에서 차와 함께 먹던 작은 요리다. 투명한 피 안에 새우를 넣은 하가우(虾饺), 고기와 새우를 넣은 샤오마이(烧卖), 쌀피에 소를 넣고 말아 간장을 뿌린 창펀(肠粉)이 대표 메뉴다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Dim_sum_at_Yu_Garden_restaurant%2C_Hamburg.jpg/960px-Dim_sum_at_Yu_Garden_restaurant%2C_Hamburg.jpg" alt="하가우·샤오마이 등 딤섬 한 상" onerror="this.closest('figure').classList.add('err')"></div><figcaption>하가우·샤오마이 등 딤섬 한 상<span class="cr">📷 Băng Tỏa · CC BY-SA 4.0</span></figcaption></figure><p>점도덕(点都德)은 광저우식 딤섬 체인으로, 옛 광둥 찻집을 재현한 인테리어로 유명하다. 상하이 아침 블로그에서 말하는 ‘찹쌀 샤오마이’는 상하이식이고, 여기서 먹는 건 고기·새우를 넣은 광둥식이다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jade_Seafood_Shumai_from_THW_Dim_Sum_Restaurant_in_Olympian_City.jpg/960px-Jade_Seafood_Shumai_from_THW_Dim_Sum_Restaurant_in_Olympian_City.jpg" alt="광둥식 샤오마이" onerror="this.closest('figure').classList.add('err')"></div><figcaption>광둥식 샤오마이<span class="cr">📷 Peachyeung316 · CC BY-SA 4.0</span></figcaption></figure>
+    <aside class="tip"><b>현장 포인트</b><ul><li>추천: 虾饺皇(하가우), 烧卖, 红米肠(붉은 쌀 창펀), 叉烧包</li><li>차 주전자 뚜껑을 반쯤 열어 두면 뜨거운 물을 더 채워 줌</li></ul></aside>
+    <div class="aact"><a href="./#dim" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="korea" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Entrance_of_Provisional_Government_of_ROK_in_Shanghai.JPG/960px-Entrance_of_Provisional_Government_of_ROK_in_Shanghai.JPG" alt="마당로 306롱 4호 임시정부 청사 입구" onerror="this.closest('figure').classList.add('err')"></div><figcaption>마당로 306롱 4호 임시정부 청사 입구<span class="cr">📷 Ericmetro · CC BY-SA 3.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 역사</div>
+    <h2>골목 안의 대한민국, 임시정부 청사</h2>
+    <p class="lead">신천지 화려한 거리에서 몇 걸음. 좁은 석고문 골목 안 3층짜리 집에 나라를 되찾으려던 사람들의 13년이 남아 있다.</p>
+    <p class="dc">1919년 3·1운동 직후, 독립운동가들은 일본의 감시가 상대적으로 덜한 상하이 프랑스 조계에 모여 그해 4월 11일 대한민국 임시정부를 세웠다. 오늘날 대한민국 헌법 전문에 ‘3·1운동으로 건립된 대한민국임시정부의 법통’이라고 적힌 바로 그 정부다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Provisional_Government_of_the_Republic_of_Korea_1921.jpg/960px-Provisional_Government_of_the_Republic_of_Korea_1921.jpg" alt="1921년 임시정부 요인들" onerror="this.closest('figure').classList.add('err')"></div><figcaption>1921년 임시정부 요인들<span class="cr">📷 작자 미상 (1921) · Public domain</span></figcaption></figure><p>임시정부는 일본의 추적을 피해 여러 차례 청사를 옮겼다. 지금 공개된 마당로(马当路) 306롱 4호 건물은 1926년부터 1932년까지 쓰인 곳으로, 김구 선생의 집무실과 회의실, 침실이 재현되어 있다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/After_First_New-year_Commemoration_of_Provisional_Government_of_the_Republic_of_Korea_%281st_January_1920%29.jpg/960px-After_First_New-year_Commemoration_of_Provisional_Government_of_the_Republic_of_Korea_%281st_January_1920%29.jpg" alt="1920년 1월 1일 신년 축하식 기념 사진" onerror="this.closest('figure').classList.add('err')"></div><figcaption>1920년 1월 1일 신년 축하식 기념 사진<span class="cr">📷 독립기념관 · Public domain</span></figcaption></figure><p>1932년 4월 29일 윤봉길 의사가 훙커우공원(지금의 루쉰공원)에서 일본군 기념식장에 폭탄을 던진 뒤, 임시정부는 상하이를 떠나 항저우·창사·광저우를 거쳐 충칭까지 옮겨 다녔다. 이 청사는 1993년 복원되어 일반에 공개되었고, 누적 방문객이 500만 명을 넘었다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Birthplace_of_the_Provisional_Government_of_the_Republic_of_Korea.jpg/960px-Birthplace_of_the_Provisional_Government_of_the_Republic_of_Korea.jpg" alt="임시정부 수립지 표지" onerror="this.closest('figure').classList.add('err')"></div><figcaption>임시정부 수립지 표지<span class="cr">📷 Fayhoo · CC BY-SA 3.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Yoon_Bong-Gil_in_Lu_Xun_Park_01.JPG/960px-Yoon_Bong-Gil_in_Lu_Xun_Park_01.JPG" alt="루쉰공원(옛 훙커우공원)의 윤봉길 의사 기념 공간" onerror="this.closest('figure').classList.add('err')"></div><figcaption>루쉰공원(옛 훙커우공원)의 윤봉길 의사 기념 공간<span class="cr">📷 carpkazu · CC BY-SA 3.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>여권 지참, 입장권 성인 약 20위안</li><li>내부 사진 촬영은 구역별로 제한될 수 있음</li><li>관람 후 바로 옆 신천지로 이어짐</li></ul></aside>
+    <div class="aact"><a href="./#korea" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="xin" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/%E7%9F%B3%E5%BA%AB%E9%96%80%E5%BB%BA%E7%AF%89_Shikumen_Architecture_%286033631401%29.jpg/960px-%E7%9F%B3%E5%BA%AB%E9%96%80%E5%BB%BA%E7%AF%89_Shikumen_Architecture_%286033631401%29.jpg" alt="석고문(石库门) 건축의 대문" onerror="this.closest('figure').classList.add('err')"></div><figcaption>석고문(石库门) 건축의 대문<span class="cr">📷 Can Pac Swire · CC BY-SA 2.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 오후</div>
+    <h2>석고문 골목의 변신, 신천지</h2>
+    <p class="lead">돌로 된 문틀, 붉은 벽돌, 좁은 골목. 1920년대 상하이 서민 주택이 지금은 가장 세련된 쇼핑 거리가 됐다.</p>
+    <p class="dc">석고문(石库门)은 19세기 말~20세기 초 상하이에 대량으로 지어진 연립주택이다. 돌로 짠 문틀에 검은 나무 대문을 단 것이 특징이고, 서양식 테라스 하우스에 중국식 마당 구조를 섞은 상하이만의 주거 형태다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Xintiandi_Area_%286042357841%29.jpg/960px-Xintiandi_Area_%286042357841%29.jpg" alt="신천지 골목 풍경" onerror="this.closest('figure').classList.add('err')"></div><figcaption>신천지 골목 풍경<span class="cr">📷 Can Pac Swire · CC BY-SA 2.0</span></figcaption></figure><p>신천지(新天地)는 이 석고문 골목을 보존·개조해 2001년 문을 연 거리다. 겉모습은 옛 골목 그대로 두고 안쪽에 레스토랑·카페·브랜드 매장을 들였다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/c/ce/Xintiandi.jpg" alt="밤의 신천지" onerror="this.closest('figure').classList.add('err')"></div><figcaption>밤의 신천지<span class="cr">📷 Samuel Li · CC BY 2.0</span></figcaption></figure><p>신천지 북쪽 끝 싱예루(兴业路)에는 1921년 7월 중국공산당 제1차 전국대표대회가 열린 석고문 건물이 남아 있다. 같은 동네에 한국 임시정부 청사와 중국공산당 창당지가 함께 있는 셈이다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Site_of_the_First_National_Congress_of_the_Communist_Party_of_China_DSC5397_%2815581791143%29.jpg/960px-Site_of_the_First_National_Congress_of_the_Communist_Party_of_China_DSC5397_%2815581791143%29.jpg" alt="중국공산당 제1차 전국대표대회 회의 장소" onerror="this.closest('figure').classList.add('err')"></div><figcaption>중국공산당 제1차 전국대표대회 회의 장소<span class="cr">📷 Motohiro Sunouchi · CC BY 2.0</span></figcaption></figure>
+    <aside class="tip"><b>현장 포인트</b><ul><li>살로몬은 신천지 2기(马当路245号) 1층</li><li>아마수작 신천지점은 상하이 1호점</li></ul></aside>
+    <div class="aact"><a href="./#xin" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="ahmx" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg/960px-Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg" alt="타피오카 펄 밀크티(참고 사진)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>타피오카 펄 밀크티(참고 사진)<span class="cr">📷 Battlesnake1 · CC0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 간식</div>
+    <h2>줄 서는 밀크티, 아마수작</h2>
+    <p class="lead">‘할머니의 손맛(阿嬷手作)’이라는 이름처럼, 펄도 떡도 매장에서 직접 만든다.</p>
+    <p class="dc">아마수작(阿嬷手作)은 2017년 광시성에서 시작한 밀크티 브랜드다. 흑당·타피오카 가루·물만으로 만든 무첨가 펄, 매장에서 직접 찐 토란과 찹쌀떡으로 이름을 얻었고, 2022년 신천지에 상하이 첫 매장을 열었을 때 몇 시간씩 줄이 서기도 했다.</p><p>지금도 대기 주문이 수십 잔씩 밀리는 경우가 많아, 미니프로그램으로 미리 주문하고 완성 알림이 오면 받으러 가는 게 요령이다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>추천: 찹쌀떡·쌀알 밀크티, 재스민 말차</li><li>알리페이·위챗 미니프로그램 → ‘阿嬷手作’ → 新天地店 선택</li></ul></aside>
+    <div class="aact"><a href="./#ahmx" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="njroad" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/2014.11.15.181427_Nanjing_Road_Pedestrian_Zone_Shanghai.jpg/960px-2014.11.15.181427_Nanjing_Road_Pedestrian_Zone_Shanghai.jpg" alt="난징동루 보행가" onerror="this.closest('figure').classList.add('err')"></div><figcaption>난징동루 보행가<span class="cr">📷 Hermann Luyken · CC0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 쇼핑</div>
+    <h2>중국 상업 1번지, 난징동루</h2>
+    <p class="lead">와이탄에서 인민광장까지 이어지는 보행가. 백 년 전 중국 최초의 대형 백화점들이 문을 연 바로 그 거리다.</p>
+    <p class="dc">난징루(南京路)는 개항 직후 영국 조계의 중심 도로로 생겨났다. 1917년 선시(先施), 1918년 영안(永安) 등 홍콩·광둥 자본의 백화점이 잇달아 문을 열면서 ‘중화 상업 제1가’로 불렸고, 1999년 보행자 전용 거리가 되었다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Nanjing_Road%2C_Shanghai.JPG/960px-Nanjing_Road%2C_Shanghai.JPG" alt="난징동루의 밤" onerror="this.closest('figure').classList.add('err')"></div><figcaption>난징동루의 밤<span class="cr">📷 Hans Bernhard · CC BY-SA 3.0</span></figcaption></figure><p>오늘 들르는 제일백화점(第一百货)도 그 시절 대형 백화점 건물을 이어받은 곳이다. 거리 서쪽 끝의 인민광장은 원래 1862년 만들어진 외국인 경마장 자리였다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/East_Nanjing_Rd_-_Wing_On_%26_Sincere_Department_Stores%2C_Shanghai_%282024%29_-_IMG_06.jpg/960px-East_Nanjing_Rd_-_Wing_On_%26_Sincere_Department_Stores%2C_Shanghai_%282024%29_-_IMG_06.jpg" alt="옛 영안·선시 백화점 건물" onerror="this.closest('figure').classList.add('err')"></div><figcaption>옛 영안·선시 백화점 건물<span class="cr">📷 Chainwit. · CC BY 4.0</span></figcaption></figure><p>요즘 난징동루의 주인공은 미니소랜드, 팝마트, 탑토이 같은 중국 캐릭터·굿즈 브랜드의 대형 플래그십 매장이다. 릴리안(莉莲)은 포르투갈식 에그타르트(파스텔 드 나타)를 상하이식으로 구운 집으로 늘 줄이 선다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pastel_de_nata_septembre_2015.jpg/960px-Pastel_de_nata_septembre_2015.jpg" alt="에그타르트(참고 사진)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>에그타르트(참고 사진)<span class="cr">📷 Claude Truong-Ngoc · CC BY-SA 3.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/People%27s_Square_Shanghai_November_2017_001.jpg/960px-People%27s_Square_Shanghai_November_2017_001.jpg" alt="인민광장" onerror="this.closest('figure').classList.add('err')"></div><figcaption>인민광장<span class="cr">📷 King of Hearts · CC BY-SA 4.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>팝마트 시티 플래그십(세무광장)이 상하이 최대 매장</li><li>릴리안 타르트는 갓 나온 따뜻한 것으로</li><li>저녁엔 네온사인이 켜져 사진이 잘 나옴</li></ul></aside>
+    <div class="aact"><a href="./#njroad" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="lamb" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Jumbo_kebab_at_Xinjiang_Restaurant_%2820141121184744%29.JPG/960px-Jumbo_kebab_at_Xinjiang_Restaurant_%2820141121184744%29.JPG" alt="신장식 양꼬치" onerror="this.closest('figure').classList.add('err')"></div><figcaption>신장식 양꼬치<span class="cr">📷 N509FZ · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 저녁</div>
+    <h2>불 위에서 저절로 돌아가는 양꼬치</h2>
+    <p class="lead">‘아주 오래전에(很久以前)’라는 이름의 양꼬치집. 꼬치를 거치대에 올리면 기계가 알아서 돌려 굽는다.</p>
+    <p class="dc">양꼬치(羊肉串)는 중국 서북부 신장 위구르 지역에서 시작된 음식으로, 쯔란(커민)과 고춧가루를 뿌려 숯불에 굽는 것이 기본이다. 한국의 양꼬치 문화도 여기에서 건너왔다.</p><p>헌지우이치엔(很久以前)은 테이블 위 자동 회전 그릴로 유명한 양꼬치 체인이다. 웨이팅이 긴 편이라 원격 줄서기를 먼저 해 두는 게 좋다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>원격 줄서기(取号) 먼저</li><li>양갈비꼬치(羊排串)·구운 만터우도 인기</li></ul></aside>
+    <div class="aact"><a href="./#lamb" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="yu" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Yuyuan_Garden_3.jpg/960px-Yuyuan_Garden_3.jpg" alt="예원 정원" onerror="this.closest('figure').classList.add('err')"></div><figcaption>예원 정원<span class="cr">📷 kallerna · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 야경</div>
+    <h2>명나라 정원과 아홉 번 꺾인 다리, 예원</h2>
+    <p class="lead">상하이가 아직 작은 성곽 도시였던 시절, 한 관리가 부모를 위해 지은 정원. 그 주변이 지금의 예원 상가가 되었다.</p>
+    <p class="dc">예원(豫园)은 명나라 관리 판윈돤(潘允端)이 1559년부터 부모의 노후를 위해 20년 넘게 지은 개인 정원이다. ‘예(豫)’는 평안하다는 뜻으로, 부모를 편안히 모시겠다는 마음을 담았다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Yuyuan_Garden_4.jpg/960px-Yuyuan_Garden_4.jpg" alt="정원 안 연못과 누각" onerror="this.closest('figure').classList.add('err')"></div><figcaption>정원 안 연못과 누각<span class="cr">📷 kallerna · CC BY-SA 4.0</span></figcaption></figure><p>정원 앞 연못에 떠 있는 후신팅(湖心亭) 찻집과, 거기로 이어지는 지그재그 모양 구곡교(九曲桥)가 예원의 얼굴이다. 다리를 아홉 번 꺾은 데에는 ‘악귀는 곧게만 다닐 수 있다’는 옛 믿음이 담겨 있다고 전한다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Huxinting_Teahouse_at_the_Yu_Garden_pond%2C_Old_City%2C_Shanghai.jpg/960px-Huxinting_Teahouse_at_the_Yu_Garden_pond%2C_Old_City%2C_Shanghai.jpg" alt="연못 위의 후신팅 찻집" onerror="this.closest('figure').classList.add('err')"></div><figcaption>연못 위의 후신팅 찻집<span class="cr">📷 Peter K Burian · CC BY-SA 4.0</span></figcaption></figure><p>주변의 성황묘(城隍庙)는 도시의 수호신을 모신 사당으로, 그 앞에 장이 서면서 지금의 예원 상가가 생겼다. 남상만두점(南翔馒头店)은 이곳에서 100년 넘게 샤오룽바오를 팔아 온 집으로, 빨대를 꽂아 국물을 마시는 대형 게살 만두가 명물이다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Jiu_Qu_Quiao_bridge_and_a_tea_house_in_a_dream_like_setting_%2836045396730%29.jpg/960px-Jiu_Qu_Quiao_bridge_and_a_tea_house_in_a_dream_like_setting_%2836045396730%29.jpg" alt="구곡교와 찻집" onerror="this.closest('figure').classList.add('err')"></div><figcaption>구곡교와 찻집<span class="cr">📷 shankar s. · CC BY 2.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Shanghai_Traditional_Buildings_at_Yuyuan_Bazaar.jpg/960px-Shanghai_Traditional_Buildings_at_Yuyuan_Bazaar.jpg" alt="예원 상가의 전통 건물" onerror="this.closest('figure').classList.add('err')"></div><figcaption>예원 상가의 전통 건물<span class="cr">📷 Marek Śliwecki · CC BY-SA 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Yu_Yuan_Gardens_and_Bazaar_%283020093154%29.jpg/960px-Yu_Yuan_Gardens_and_Bazaar_%283020093154%29.jpg" alt="예원 상가 거리" onerror="this.closest('figure').classList.add('err')"></div><figcaption>예원 상가 거리<span class="cr">📷 Dave Proffer · CC BY 2.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/2024-Apr_Shanghai_City_God_Temple_%E4%B8%8A%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F_-_img_01.jpg/960px-2024-Apr_Shanghai_City_God_Temple_%E4%B8%8A%E6%B5%B7%E5%9F%8E%E9%9A%8D%E5%BB%9F_-_img_01.jpg" alt="상하이 성황묘" onerror="this.closest('figure').classList.add('err')"></div><figcaption>상하이 성황묘<span class="cr">📷 Chainwit. · CC BY 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/5/52/Nanxiang_mantou_dian_by_Matt%27s_Life.jpg" alt="남상만두점: 예원의 원조 샤오룽바오 가게" onerror="this.closest('figure').classList.add('err')"></div><figcaption>남상만두점: 예원의 원조 샤오룽바오 가게<span class="cr">📷 Matt&#x27;s Life · CC BY 2.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>정원 안쪽은 낮에만 개방, 저녁엔 상가·구곡교 야경</li><li>남상만두 포장 창구는 회전이 빠름</li><li>소매치기 주의, 가방은 앞으로</li></ul></aside>
+    <div class="aact"><a href="./#yu" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="rt2" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/RT-Mart_croissants.jpg/960px-RT-Mart_croissants.jpg" alt="따룬파 베이커리 코너(참고 사진)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>따룬파 베이커리 코너(참고 사진)<span class="cr">📷 Fumikas Sagisavas · CC0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 장보기</div>
+    <h2>한국인이 찾아낸 동네 마트, 따룬파 핑싱관점</h2>
+    <p class="lead">동네 주민용 대형마트가 어느 날 한국 SNS에서 ‘면세점 같은 마트’로 소문이 났다.</p>
+    <p class="dc">따룬파(大润发, RT-Mart)는 대만 기업이 시작한 중국의 대형마트 체인이다. 징안구 핑싱관점은 원래 동네 주민이 이용하던 평범한 매장이었는데, 견과류 가격이 한국의 절반이라는 영상이 네이버에 퍼지면서 한국인 관광객 쇼핑 명소가 됐다.</p><p>지금은 하루 수백 명의 한국인이 찾고, 짐 보관함과 한국어 안내, 출국 세금 환급까지 갖추고 있다. 밤 9시 이후가 한국인이 가장 많은 시간이다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>인기: 산즈쑹수 견과류, 소용량 백주(江小白), 과일소주(果立方), 에그롤 과자</li><li>21:30 마감, 계산을 먼저 끝내 두기</li></ul></aside>
+    <div class="aact"><a href="./#rt2" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="tyx2" data-day="26" style="--c:#2f6fdb">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Foot_Massage_at_Tara_Spa_%285918684646%29.jpg/960px-Foot_Massage_at_Tara_Spa_%285918684646%29.jpg" alt="발마사지(참고 사진)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>발마사지(참고 사진)<span class="cr">📷 Tara Angkor Hotel · CC BY 2.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">2일차 · 마무리</div>
+    <h2>하루를 풀어 주는 발마사지</h2>
+    <p class="lead">중국식 발마사지(足疗)는 따뜻한 약재 물에 발을 담그는 것부터 시작한다.</p>
+    <p class="dc">중국의 발마사지는 발바닥의 특정 부위가 몸의 장기와 이어져 있다는 반사 요법을 바탕으로 한다. 약초를 우린 뜨거운 물에 발을 담가 피로를 풀고, 이어서 발바닥과 종아리를 꾹꾹 누른다.</p><p>많이 걸은 날 밤에 받으면 다음 날 몸이 훨씬 가볍다. 아프면 참지 말고 ‘轻一点(살살)’, 시원하면 ‘可以(좋아요)’라고 말하면 된다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>轻一点(칭이디엔) = 살살 / 重一点(중이디엔) = 세게</li><li>예약 시 날짜·시간·인원을 메시지로 보내 두기</li></ul></aside>
+    <div class="aact"><a href="./#tyx2" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<div class="dayhd" id="d27" style="--c:#15916b"><span>3일차</span><small>12.27 일</small></div>
+<article id="bao" data-day="27" style="--c:#15916b">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Shengjian_mantou.jpg/960px-Shengjian_mantou.jpg" alt="깨와 파를 뿌린 생전" onerror="this.closest('figure').classList.add('err')"></div><figcaption>깨와 파를 뿌린 생전<span class="cr">📷 Pauloleong2002 · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">3일차 · 아침</div>
+    <h2>바닥은 바삭, 속은 촉촉한 생전</h2>
+    <p class="lead">큰 철판에 빼곡히 앉혀 기름에 지지고 뚜껑을 덮어 찐다. 상하이 사람들이 ‘아침의 왕’으로 꼽는 군만두.</p>
+    <p class="dc">생전(生煎)은 발효시킨 두툼한 피에 돼지고기 소를 넣어 바닥을 바삭하게 지지는 상하이식 군만두다. 위는 폭신하고, 안에는 탕바오처럼 육즙이 들어 있다. 20세기 초부터 상하이 찻집과 아침 가게의 대표 메뉴였다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Shengjian_Mantou_on_a_Pan.jpg/960px-Shengjian_Mantou_on_a_Pan.jpg" alt="큰 철판에서 굽는 생전" onerror="this.closest('figure').classList.add('err')"></div><figcaption>큰 철판에서 굽는 생전<span class="cr">📷 Luca Mascaro · CC BY-SA 2.0</span></figcaption></figure><p>대호춘(大壶春)은 1930년대 문을 연 노포로, 피가 두툼하고 육즙이 적당한 ‘전통 생전’ 스타일을 지키는 집이다. 국제 맛집 순위에도 꾸준히 이름을 올리고 있다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>한 입 살짝 베어 김을 빼고 먹기</li><li>짠 두유나 우리 국물(咖喱牛肉汤)과 함께</li></ul></aside>
+    <div class="aact"><a href="./#bao" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="wu" data-day="27" style="--c:#15916b">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Wukang_Mansion_02%2C_Shanghai%2C_May_2016.JPG/960px-Wukang_Mansion_02%2C_Shanghai%2C_May_2016.JPG" alt="우캉맨션: 뱃머리 모양의 모서리" onerror="this.closest('figure').classList.add('err')"></div><figcaption>우캉맨션: 뱃머리 모양의 모서리<span class="cr">📷 SSYoung · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">3일차 · 오전</div>
+    <h2>배 모양의 아파트, 우캉맨션과 플라타너스 길</h2>
+    <p class="lead">두 길이 만나는 뾰족한 모서리에 뱃머리처럼 서 있는 건물. 상하이에서 가장 많이 사진에 찍히는 아파트다.</p>
+    <p class="dc">우캉맨션(武康大楼)은 1924년 헝가리 출신 건축가 라슬로 후데크(László Hudec)가 설계한 아파트다. 처음 이름은 ‘노르망디 아파트’였고, 화이하이루와 우캉루가 비스듬히 만나는 삼각형 땅에 맞춰 지어 뱃머리 같은 모양이 되었다. 1950년대에 지금의 이름으로 바뀌었다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Wukang_Mansion_%2820191114161507%29.jpg/960px-Wukang_Mansion_%2820191114161507%29.jpg" alt="교차로에서 본 우캉맨션" onerror="this.closest('figure').classList.add('err')"></div><figcaption>교차로에서 본 우캉맨션<span class="cr">📷 N509FZ · CC BY-SA 4.0</span></figcaption></figure><p>이 일대는 옛 프랑스 조계의 주택가로, 플라타너스 가로수 아래 유럽풍 양옥이 이어진다. 우캉루와 안푸루에는 오래된 집을 고친 카페·편집숍이 많아 걷기만 해도 좋다. 하메이(话梅)와 곰돌이 카페도 이 골목에 있다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Street_View_of_Wukang_Road.JPG/960px-Street_View_of_Wukang_Road.JPG" alt="플라타너스 가로수가 이어지는 우캉루" onerror="this.closest('figure').classList.add('err')"></div><figcaption>플라타너스 가로수가 이어지는 우캉루<span class="cr">📷 Livelikerw · CC BY-SA 3.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Wukang_Road%2C_Shanghai%2C_May_2016.JPG/960px-Wukang_Road%2C_Shanghai%2C_May_2016.JPG" alt="우캉루의 옛 양옥" onerror="this.closest('figure').classList.add('err')"></div><figcaption>우캉루의 옛 양옥<span class="cr">📷 SSYoung · CC BY-SA 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/A_brunch_spot_at_Anfu_Rd.jpg/960px-A_brunch_spot_at_Anfu_Rd.jpg" alt="안푸루의 브런치 카페" onerror="this.closest('figure').classList.add('err')"></div><figcaption>안푸루의 브런치 카페<span class="cr">📷 RunningTurtle8964 · CC0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>교차로 건너편 횡단보도 쪽이 전체 사진 포인트</li><li>오전이 한산하고 빛도 좋음</li><li>하메이는 창고형 인테리어의 화장품 편집숍</li></ul></aside>
+    <div class="aact"><a href="./#wu" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="grand" data-day="27" style="--c:#15916b">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Dongpo_pork_%28a_Hangzhou_dish%29.jpg/960px-Dongpo_pork_%28a_Hangzhou_dish%29.jpg" alt="항저우 명물 동파육" onerror="this.closest('figure').classList.add('err')"></div><figcaption>항저우 명물 동파육<span class="cr">📷 Pauloleong2002 · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">3일차 · 점심</div>
+    <h2>외할머니 집 밥, 와이포지아</h2>
+    <p class="lead">항저우에서 시작한 ‘외할머니 집(外婆家)’. 저렴한 가격에 강남 가정식을 먹을 수 있는 대표 체인이다.</p>
+    <p class="dc">와이포지아(外婆家)는 1998년 항저우에서 문을 연 레스토랑 체인으로, 항저우·강남 지방의 가정식 요리를 부담 없는 가격에 내놓아 큰 인기를 얻었다.</p><p>대표 메뉴 가운데 하나인 동파육(东坡肉)은 송나라 시인 소동파가 항저우 지방관이던 시절 즐겨 만들었다는 이야기에서 이름이 붙은, 간장과 술로 오래 조린 돼지고기 요리다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>추천: 东坡肉, 茶香鸡(차향 닭), 麻婆豆腐, 绿茶饼</li><li>대기표를 받고 기다리는 방식, 피크 전 입장</li></ul></aside>
+    <div class="aact"><a href="./#grand" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="hdl2" data-day="27" style="--c:#15916b">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Haidilao_Hot_Pot_at_GR_Shopping_Mall_%2820200829181143%29.jpg/960px-Haidilao_Hot_Pot_at_GR_Shopping_Mall_%2820200829181143%29.jpg" alt="하이디라오 매장의 훠궈" onerror="this.closest('figure').classList.add('err')"></div><figcaption>하이디라오 매장의 훠궈<span class="cr">📷 N509FZ · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">3일차 · 저녁</div>
+    <h2>서비스로 유명해진 훠궈, 하이디라오</h2>
+    <p class="lead">기다리는 동안 손톱을 손질해 주고, 면을 춤추듯 뽑아 주는 그 훠궈집.</p>
+    <p class="dc">하이디라오(海底捞)는 1994년 쓰촨성 젠양에서 작은 훠궈 가게로 시작해 세계적인 체인이 되었다. 맛만큼이나 과할 정도로 친절한 서비스로 유명하다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Haidilao_hot_pot_%2820250201%29.jpg/960px-Haidilao_hot_pot_%2820250201%29.jpg" alt="반반 냄비에 끓이는 훠궈" onerror="this.closest('figure').classList.add('err')"></div><figcaption>반반 냄비에 끓이는 훠궈<span class="cr">📷 Fumikas Sagisavas · CC0</span></figcaption></figure><p>냄비를 두 칸으로 나눠 매운 마라탕과 순한 토마토·버섯 탕을 함께 끓이는 ‘원앙솥’이 기본이다. 마지막에 면 뽑기 공연(捞面)을 주문하면 직원이 테이블 앞에서 면을 길게 늘여 준다.</p>
+    <aside class="tip"><b>현장 포인트</b><ul><li>추천 탕: 마라 + 토마토 반반</li><li>소스 바에서 참기름·마늘·파·고수로 직접 소스 만들기</li></ul></aside>
+    <div class="aact"><a href="./#hdl2" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<article id="pearl" data-day="27" style="--c:#15916b">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Oriental_Pearl_Tower_in_Shanghai.jpg/960px-Oriental_Pearl_Tower_in_Shanghai.jpg" alt="동방명주(1994)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>동방명주(1994)<span class="cr">📷 Dmitry A. Mottl · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">3일차 · 선택 일정</div>
+    <h2>30년 만에 솟아오른 스카이라인, 루자쭈이</h2>
+    <p class="lead">1990년만 해도 논밭과 창고뿐이던 강 건너편. 지금은 중국에서 가장 높은 빌딩이 서 있다.</p>
+    <p class="dc">1990년 중국 정부가 푸둥 개발을 발표하면서 루자쭈이(陆家嘴)는 금융 특구로 탈바꿈했다. 1994년 높이 468m의 동방명주가 완공되며 새 상하이의 상징이 되었다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Pudong_Shanghai_November_2017_panorama.jpg/960px-Pudong_Shanghai_November_2017_panorama.jpg" alt="루자쭈이 전경: 왼쪽부터 진마오, 세계금융센터, 상하이 타워" onerror="this.closest('figure').classList.add('err')"></div><figcaption>루자쭈이 전경: 왼쪽부터 진마오, 세계금융센터, 상하이 타워<span class="cr">📷 King of Hearts · CC BY-SA 4.0</span></figcaption></figure><p>이어서 탑을 닮은 진마오 타워(1999, 420.5m), 꼭대기에 구멍이 뚫려 ‘병따개’라 불리는 세계금융센터(2008, 492m)가 들어섰고, 2015년 완공된 632m의 상하이 타워는 중국에서 가장 높은 건물이다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Shanghai_Jin_Mao_tower.jpg/960px-Shanghai_Jin_Mao_tower.jpg" alt="진마오 타워(1999)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>진마오 타워(1999)<span class="cr">📷 Ermell · CC BY-SA 4.0</span></figcaption></figure><p>세 빌딩이 나란히 선 모습은 와이탄에서 보면 하나의 풍경이지만, 전망대에 오르면 반대로 와이탄과 황푸강 굽이를 내려다볼 수 있다.</p><div class="gal"><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Blue_hour_view_of_the_Bund_from_the_Shanghai_World_Financial_Center_dllu.jpg/960px-Blue_hour_view_of_the_Bund_from_the_Shanghai_World_Financial_Center_dllu.jpg" alt="세계금융센터에서 내려다본 와이탄" onerror="this.closest('figure').classList.add('err')"></div><figcaption>세계금융센터에서 내려다본 와이탄<span class="cr">📷 Dllu · CC BY-SA 4.0</span></figcaption></figure><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Lujiazui_Skyline_%28Night%29.jpg/960px-Lujiazui_Skyline_%28Night%29.jpg" alt="루자쭈이의 밤" onerror="this.closest('figure').classList.add('err')"></div><figcaption>루자쭈이의 밤<span class="cr">📷 Phlizz · CC BY-SA 4.0</span></figcaption></figure></div>
+    <aside class="tip"><b>현장 포인트</b><ul><li>상하이 타워 전망대가 가장 높음, 야경은 해 진 뒤</li><li>호텔에서 디디 약 15분</li><li>새벽 비행 전이라 무리하지 말기</li></ul></aside>
+    <div class="aact"><a href="./#pearl" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+<div class="dayhd" id="dfood" style="--c:#a05a1c"><span>아침 사전</span><small>부록</small></div>
+<article id="foods" data-day="food" style="--c:#a05a1c">
+  <figure class="hero"><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Doujiang_and_youtiao_Taipei.jpg/960px-Doujiang_and_youtiao_Taipei.jpg" alt="유탸오(油条)와 또우장(豆浆)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>유탸오(油条)와 또우장(豆浆)<span class="cr">📷 KQuhen · CC BY-SA 4.0</span></figcaption></figure>
+  <div class="in">
+    <div class="kick">부록</div>
+    <h2>상하이 아침 사전</h2>
+    <p class="lead">길에서 마주칠 상하이 아침 메뉴를 한 번에. 메뉴판에 있는 한자만 기억해 두면 주문이 쉽다.</p>
+    <p class="dc">유탸오(油条)·또우장(豆浆): 길쭉한 꽈배기 튀김을 두유에 적셔 먹는 중국 아침의 기본. 상하이에서는 간장·식초·새우·파를 넣어 순두부처럼 몽글몽글하게 굳힌 짠 두유(咸豆浆)를 많이 먹는다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Xian_doujiang_Taipei.jpg/960px-Xian_doujiang_Taipei.jpg" alt="짠 두유(咸豆浆)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>짠 두유(咸豆浆)<span class="cr">📷 KQuhen · CC BY-SA 4.0</span></figcaption></figure><p>훈툰(馄饨): 얇은 피에 고기소를 조금 넣은 만두국. 상하이의 작은 훈툰(小馄饨)은 피가 반투명할 만큼 얇고, 국물에 지단·김·작은 새우를 띄운다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/WontoN.jpg/960px-WontoN.jpg" alt="훈툰(馄饨)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>훈툰(馄饨)<span class="cr">📷 松林 L · CC BY 2.0</span></figcaption></figure><p>츠판퇀(粢饭团): 찹쌀밥 안에 유탸오 조각, 고기 플로스, 절인 채소를 넣고 뭉친 주먹밥. 바삭함과 쫀득함이 한 입에 들어온다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/CiFanTuan.png/960px-CiFanTuan.png" alt="츠판퇀(粢饭团)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>츠판퇀(粢饭团)<span class="cr">📷 Alan Mak · CC BY 2.5</span></figcaption></figure><p>차예단(茶叶蛋): 찻잎·간장·팔각으로 오래 조린 계란. 껍질에 금을 내고 조려 표면에 대리석 무늬가 생긴다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Tea_eggs_ez.jpg/960px-Tea_eggs_ez.jpg" alt="차예단(茶叶蛋)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>차예단(茶叶蛋)<span class="cr">📷 Dllu · CC BY-SA 4.0</span></figcaption></figure><p>더우화(豆花): 순두부처럼 부드러운 두부. 상하이 아침에는 간장·파·자차이를 올린 짭짤한 버전(咸豆花)이 흔하다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Douhua_-_Shantou_-_20170302.jpg/960px-Douhua_-_Shantou_-_20170302.jpg" alt="더우화(豆花)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>더우화(豆花)<span class="cr">📷 DragonSamYU · CC BY-SA 4.0</span></figcaption></figure><p>마라반(麻辣拌): 원하는 재료를 골라 담으면 무게로 계산해 마라 소스에 비벼 주는 음식. 국물이 있으면 마라탕(麻辣烫)이다. 첫날 밤 호텔 배달 메뉴로 메모해 둔 그 음식이다.</p><figure class=""><div class="ph"><img loading="lazy" decoding="async" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Malatang_from_Hope_Tree_%2820220226172344%29.jpg/960px-Malatang_from_Hope_Tree_%2820220226172344%29.jpg" alt="마라탕·마라반(麻辣烫·麻辣拌)" onerror="this.closest('figure').classList.add('err')"></div><figcaption>마라탕·마라반(麻辣烫·麻辣拌)<span class="cr">📷 N509FZ · CC BY-SA 4.0</span></figcaption></figure>
+    <aside class="tip"><b>현장 포인트</b><ul><li>加 = 추가, 不要 = 빼 주세요, 打包 = 포장</li><li>香菜(고수) 싫으면 “不要香菜”</li></ul></aside>
+    <div class="aact"><a href="./#" class="tomap">🗺 지도에서 보기</a><a href="#top" class="totop">↑ 목차</a></div>
+  </div>
+</article>
+</main>
+<footer class="wrap">사진: Wikimedia Commons (각 사진 아래 작가·라이선스 표기). ‘참고 사진’은 같은 음식을 다른 가게에서 찍은 사진입니다.<br>영업시간·가격은 바뀔 수 있으니 출발 전 지도 창의 링크로 한 번 더 확인하세요.<br><a href="./">← 지도로 돌아가기</a></footer>
+<script>
+const ALIAS={"breakfast1": "breakfast1", "sdjb": "breakfast1", "softegg": "breakfast1", "egg": "breakfast1", "water": "water", "zongzi": "zongzi", "bund": "bund", "cruise": "cruise", "nbv": "nbv", "garden": "nbv", "hemab": "hemab", "jjtb": "jjtb", "tian": "tian", "holi1": "holi1", "holi2": "holi1", "dim": "dim", "korea": "korea", "xin": "xin", "sal1": "xin", "ahmx": "ahmx", "ahma": "ahmx", "njroad": "njroad", "dept": "njroad", "mini": "njroad", "lil": "njroad", "ttoy": "njroad", "popg": "njroad", "pops": "njroad", "lamb": "lamb", "yu": "yu", "dump": "yu", "rt2": "rt2", "tyx2": "tyx2", "tyx1": "tyx2", "bao": "bao", "wu": "wu", "harmay": "wu", "marzo": "wu", "sal2": "wu", "grand": "grand", "hdl2": "hdl2", "pearl": "pearl", "shtower": "pearl", "jinmao": "pearl", "swfc": "pearl", "foods": "foods"};
+function go(){const h=decodeURIComponent(location.hash.slice(1));if(!h)return;const id=ALIAS[h]||h;const el=document.getElementById(id);if(el&&id!==h){history.replaceState(null,"","#"+id)}if(el)setTimeout(()=>el.scrollIntoView({block:"start"}),60)}
+addEventListener("hashchange",go);go();
+const tabs=[...document.querySelectorAll(".nav a[data-d]")];
+const hd=[...document.querySelectorAll(".dayhd")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const d=en.target.dataset.day;tabs.forEach(t=>t.classList.toggle("on",t.dataset.d===d));const on=tabs.find(t=>t.dataset.d===d);on&&on.scrollIntoView({inline:"center",block:"nearest"})}})},{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("article").forEach(a=>io.observe(a));
+</script>
+</body></html>
